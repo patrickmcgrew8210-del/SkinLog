@@ -150,7 +150,8 @@ function renderTrendsHeatmap(logs, range) {
         if (c.pad) return `<div class="heatmap-cell is-pad" style="visibility:hidden"></div>`;
         const bg = c.entry ? (BREAKOUT_COLORS[parseInt(c.entry.breakout)] || '#f2e0de') : null;
         const cls = c.entry ? 'heatmap-cell' : 'heatmap-cell is-empty';
-        return `<div class="${cls}" ${bg ? `style="background:${bg}"` : ''} data-date-key="${c.dateKey}" onclick="selectHeatmapCell('${c.dateKey}')" title="${escapeHtml(c.dateKey)}"></div>`;
+        const label = c.entry ? `${c.dateKey}, breakout ${BREAKOUT_LABELS[parseInt(c.entry.breakout)]}` : `${c.dateKey}, no entry logged`;
+        return `<div class="${cls}" ${bg ? `style="background:${bg}"` : ''} data-date-key="${c.dateKey}" role="button" tabindex="0" aria-label="${escapeHtml(label)}" onclick="selectHeatmapCell('${c.dateKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectHeatmapCell('${c.dateKey}');}" title="${escapeHtml(c.dateKey)}"></div>`;
       }).join('')}
     </div>`).join('');
 
