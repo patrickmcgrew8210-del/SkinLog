@@ -17,8 +17,8 @@ in the Supabase dashboard — no CLI install needed.
 Still in **Edge Functions** → find **Manage secrets** (or **Settings → Edge Functions**):
 
 Add these three secrets:
-- `VAPID_PUBLIC_KEY` = `BBh5HsmI7cteDd542T9ofJSL0sEofdQ_JiuRwPj1V9EMHXaHVkNO_kd8lhfuNzEXOsa1NObo3GxaGdTSWZS_igM`
-- `VAPID_PRIVATE_KEY` = *the private key I gave you in chat — never put this in a file that gets committed*
+- `VAPID_PUBLIC_KEY` = `BPDVEbWtmQr4cKIHALwy8oWxa5kUVztnNd-LvbFksTX_ig3-f98fISqYGro1RPAsyXtrqku3IIlMUmAGePKU7rM`
+- `VAPID_PRIVATE_KEY` = *the private key given to you in chat — never put this in a file that gets committed*
 - (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are already available automatically — you don't need to set those)
 
 ## 3. Schedule it to run

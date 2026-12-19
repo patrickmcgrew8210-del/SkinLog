@@ -4,7 +4,7 @@
    Supabase Edge Function — this file only manages the subscription.
 ══════════════════════════════════════════════ */
 
-const VAPID_PUBLIC_KEY = 'BBh5HsmI7cteDd542T9ofJSL0sEofdQ_JiuRwPj1V9EMHXaHVkNO_kd8lhfuNzEXOsa1NObo3GxaGdTSWZS_igM';
+const VAPID_PUBLIC_KEY = 'BPDVEbWtmQr4cKIHALwy8oWxa5kUVztnNd-LvbFksTX_ig3-f98fISqYGro1RPAsyXtrqku3IIlMUmAGePKU7rM';
 
 function isPushSupported() {
   return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
