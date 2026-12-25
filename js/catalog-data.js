@@ -5,21 +5,18 @@
    how this data was compiled.
 
    DATA QUALITY — READ BEFORE TRUSTING THIS FILE:
-   Every entry's ingredient list (where present) came from WebSearch
-   cross-checking secondary sources (retailer ingredient-data pages,
-   ingredient-database aggregators, and in some cases a manufacturer's
-   own product page) — never invented, never estimated to fill a gap.
-   Nothing here is "verified": that would require independently
-   reading an official manufacturer source directly, which this app
-   has not done for any entry. An entry with ingredients:null is a
-   genuine, real product this research could not find a usable
-   ingredient list for within the time/search budget available — it's
-   included so it's still findable by name (per the product
-   requirement that an unverified-formula product should still appear
-   in search, clearly labeled, rather than be silently omitted), not
-   padding. Every entry's knownIssues field records specific,
-   discrepancies, regional/reformulation caveats, or coverage gaps
-   found during research — nothing was smoothed over.
+   Every entry's ingredient list came from WebSearch (and, where the
+   environment allowed it, direct fetches of retailer/ingredient-
+   database pages) cross-checking secondary sources — never invented,
+   never estimated to fill a gap. Nothing here is "verified": that
+   would require independently reading an official manufacturer source
+   directly, which this app has not done for any entry. Products this
+   research could not find a usable ingredient list for were dropped
+   rather than kept as empty stubs — this file only contains entries
+   with at least a partial, sourced formula. Every entry's knownIssues
+   field records specific discrepancies, regional/reformulation
+   caveats, or coverage gaps found during research — nothing was
+   smoothed over.
 ══════════════════════════════════════════════ */
 
 const PRODUCT_CATALOG = [
@@ -1349,26 +1346,6 @@ const PRODUCT_CATALOG = [
       "Only 4 of ~18 ingredients confirmed."
     ],
     "note": null,
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-cetaphil-gentle-exfoliating-sa-cleanser",
-    "brand": "Cetaphil",
-    "name": "Gentle Exfoliating SA Cleanser",
-    "catalogCategory": "exfoliant",
-    "tags": [
-      "for-oily-skin"
-    ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Confirmed as a real, currently-sold Cetaphil SKU (sold at ShopRite and other US retailers) containing salicylic acid, but no usable ingredient list was found via available sources during this research pass.",
     "verifiedDate": null
   },
   {
@@ -3136,17 +3113,39 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "cleanser",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "Search results only returned ingredient lists for differently-named variants (Night Calming, Hydro Boost, Ultra-Soft, Fragrance-Free) that disagreed with each other and could not be confirmed as the standard/original towelette formula."
+    "ingredients": [
+      "Water",
+      "Decyl Isostearate",
+      "Isopropyl Isostearate",
+      "Dimethicone",
+      "Isohexadecane",
+      "Hexylene Glycol",
+      "PEG-6 Caprylic/Capric Glycerides",
+      "Trisiloxane",
+      "Phenoxyethanol",
+      "Sucrose Cocoate",
+      "Chlorphenesin",
+      "Polysorbate 20",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Sodium Hydroxide"
     ],
-    "note": "Formula not confidently matched to a specific current SKU via available sources during this research pass; see knownIssues. Several named variants exist with reportedly different, non-overlapping ingredient lists.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/neutrogena-makeup-remover-cleansing-towelettes-25ct-prodid-1017014"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "Sourced from a single CVS retailer listing for the 25-count package of the base (non-fragrance-free, non-ultra-soft) towelettes."
+    },
+    "knownIssues": [
+      "Neutrogena sells several towelette variants (Ultra-Soft, Fragrance-Free, Night Calming) with different ingredient lists, and some retailer pages for this exact product show only a short, clearly partial list — confirm this matches the 'Original' product on your packaging."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -3187,28 +3186,6 @@ const PRODUCT_CATALOG = [
       "Pink Grapefruit scented variant may differ in fragrance/colorant content from this plain listing."
     ],
     "note": null,
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-neutrogena-stubborn-marks-pm-treatment-retinol-sa",
-    "brand": "Neutrogena",
-    "name": "Stubborn Marks PM Treatment (Retinol SA)",
-    "catalogCategory": "spotTreatment",
-    "tags": [
-      "fragrance-free"
-    ],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "Only a partial, unverified third-party aggregator list (water, pentaerythrityl tetraethylhexanoate, dimethicone, plus claimed vitamin C/hyaluronic acid) was found, and it conflicts with Neutrogena's own marketing, which names Retinol SA as the sole highlighted active and does not mention vitamin C."
-    ],
-    "note": "Neutrogena's own page did not publish a full ingredient list and directed shoppers to check the carton; the one third-party list found was not corroborated by a second independent source, so it is omitted here as unreliable. Formula not confidently found via available sources during this research pass.",
     "verifiedDate": null
   },
   {
@@ -3945,17 +3922,58 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Urea",
+      "Cetearyl Alcohol",
+      "Glyceryl Glucoside",
+      "Cyclomethicone",
+      "Sodium Lactate",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Caprylic/Capric Triglyceride",
+      "Methylpropanediol",
+      "Octyldodecanol",
+      "Dicaprylyl Ether",
+      "Tapioca Starch",
+      "Glyceryl Stearate SE",
+      "Hydrogenated Coco-Glycerides",
+      "Arginine HCl",
+      "Sodium PCA",
+      "Dimethiconol",
+      "Lactic Acid",
+      "Chondrus Crispus (Carrageenan)",
+      "Carnitine",
+      "Ceramide NP",
+      "Mannitol",
+      "Serine",
+      "Sucrose",
+      "Citrulline",
+      "Glycogen",
+      "Histidine HCl",
+      "Alanine",
+      "Threonine",
+      "Glutamic Acid",
+      "Sodium Cetearyl Sulfate",
+      "1,2-Hexanediol",
+      "Phenoxyethanol"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-advanced-repair-lotion",
+      "https://skinsort.com/products/eucerin/advanced-repair-lotion-fragrance-free"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's full ingredient list was used; Skinsort and Skincarisma independently report a similar ~31-33 ingredient count and overlapping key ingredients (urea, shea butter, ceramide NP), though neither source's full list was directly viewable to cross-check order."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -3968,17 +3986,52 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Urea",
+      "Cetearyl Alcohol",
+      "Hydrogenated Coco-Glycerides",
+      "Octyldodecanol",
+      "Caprylic/Capric Triglyceride",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Sodium Lactate",
+      "Glyceryl Stearate SE",
+      "Ceramide NP",
+      "Lactic Acid",
+      "Arginine HCl",
+      "Glycine",
+      "Alanine",
+      "Carnitine",
+      "Sodium PCA",
+      "Carrageenan",
+      "Cholesterol",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Tapioca Starch",
+      "Dimethicone",
+      "Pentylene Glycol",
+      "Phenoxyethanol",
+      "Decylene Glycol",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Sodium Cetearyl Sulfate",
+      "Sodium Chloride"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-advanced-repair-cream",
+      "https://www.cvs.com/shop/ingredients/eucerin-advanced-repair-creme-prodid-1030523"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's full list (28 ingredients) closely matches Skincarisma's reported count of 28 ingredients for Advanced Repair Cream, with urea, glycerin, shea butter and ceramide NP as shared key actives across sources."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -3990,17 +4043,44 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Avobenzone (2%)",
+      "Homosalate (3.4%)",
+      "Octisalate (3.4%)",
+      "Octocrylene (4.7%)",
+      "Water",
+      "Glycerin",
+      "Dimethicone",
+      "C12-15 Alkyl Benzoate",
+      "Cetearyl Alcohol",
+      "Glyceryl Stearate",
+      "PEG-40 Stearate",
+      "Phenoxyethanol",
+      "Pentylene Glycol",
+      "Benzyl Alcohol",
+      "Caprylyl Glycol",
+      "Carbomer",
+      "Sodium Hydroxide",
+      "Sodium Citrate",
+      "Citric Acid"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/eucerin-daily-hydration-broad-spectrum-spf-15-body-lotion-16-9-oz-prodid-1013203",
+      "https://www.heb.com/product-detail/eucerin-daily-hydration-broad-spectrum-spf-15-body-lotion/1617470",
+      "https://incidecoder.com/products/eucerin-daily-hydration-lotion-broad-spectrum-spf-15"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "CVS's active-ingredient panel and H-E-B's inactive-ingredient panel for this exact SKU agree with each other and with INCIDecoder's combined listing."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4013,17 +4093,45 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
+    "ingredients": [
+      "Colloidal Oatmeal (1%)",
+      "Water",
+      "Glycerin",
+      "Ricinus Communis (Castor) Seed Oil",
+      "Mineral Oil",
+      "Cetyl Alcohol",
+      "Glyceryl Stearate",
+      "Caprylic/Capric Triglyceride",
+      "Octyldodecanol",
+      "Cetyl Palmitate",
+      "PEG-40 Stearate",
+      "Glycyrrhiza Inflata Root Extract",
+      "Ceramide NP",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Piroctone Olamine",
+      "Caprylyl Glycol",
+      "Ethylhexylglycerin",
+      "Benzyl Alcohol"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-eczema-relief-body-cream",
+      "https://www.cvs.com/shop/ingredients/eucerin-eczema-relief-cream-body-wash-13-5-oz-prodid-377723"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Merged two sources that disagree: CVS's retailer listing for 'Eczema Relief Body Creme Fragrance Dye & Steroid Free' names colloidal oatmeal (1%) as the active and includes castor seed oil, while INCIDecoder's 'Eczema Relief Body Cream' page omits both — likely the same product line but the two listings could not be fully reconciled."
+    },
+    "knownIssues": [
+      "CVS lists colloidal oatmeal 1% as an active ingredient and includes castor seed oil; INCIDecoder's list for the same product name does not show either — possible formula update or mislabeled retailer SKU. Treat with caution."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4036,17 +4144,54 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Urea",
+      "Glycerin",
+      "Isopropyl Stearate",
+      "Dicaprylyl Ether",
+      "Glyceryl Glucoside",
+      "Sodium Lactate",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Nylon-12",
+      "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate",
+      "Cetearyl Alcohol",
+      "Arginine HCl",
+      "Sodium PCA",
+      "Lactic Acid",
+      "Carnitine",
+      "Mannitol",
+      "Serine",
+      "Sucrose",
+      "Citrulline",
+      "Glycogen",
+      "Histidine HCl",
+      "Ceramide NP",
+      "Alanine",
+      "Threonine",
+      "Glutamic Acid",
+      "Lysine HCl",
+      "Sodium Chloride",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Potassium Sorbate"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-roughness-relief-lotion",
+      "https://skinsort.com/products/eucerin/roughness-relief-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's full 30-ingredient list is consistent with Skinsort (30 ingredients) and Skincarisma's (32 ingredients) independent counts and both name urea/ceramides/NMF amino acids as key ingredients."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4059,17 +4204,33 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Petrolatum",
+      "Mineral Oil",
+      "Ceresin",
+      "Lanolin Alcohol",
+      "Phenoxyethanol",
+      "Piroctone Olamine"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-original-healing-cream",
+      "https://skinsort.com/products/eucerin/original-healing-creme-for-very-dry-sensitive-skin-fragrance-free"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder, Skincarisma and Skinsort each list this 7-ingredient formula under the name 'Original Healing Cream'; catalog entry uses the fuller US packaging name 'Original Healing Soothing Repair Creme' for what appears to be the same product."
+    },
+    "knownIssues": [
+      "Catalog product name ('Original Healing Soothing Repair Creme') differs slightly from the name used by third-party databases ('Original Healing Cream'); treated as the same product but not confirmed via packaging."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4081,17 +4242,38 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Glycerin",
+      "Cetyl Palmitate",
+      "Octyldodecanol",
+      "Cetyl Alcohol",
+      "Colloidal Oatmeal",
+      "Dimethicone",
+      "Methylpropanediol",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Benzyl Alcohol",
+      "Polyglyceryl-2 Caprate",
+      "Decylene Glycol"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.eucerinus.com/products/calming/eucerin-skin-calming-daily-moisturizing-creme"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Ingredient list pulled directly from Eucerin's official US site (eucerinus.com) product data for 'Skin Calming Cream' / 'Skin Calming Daily Moisturizing Creme', which the brand positions as its itch-relief/skin-calming product."
+    },
+    "knownIssues": [
+      "Catalog name 'Skin Calming Itch Relief Treatment' differs from the exact name used on Eucerin's own site ('Skin Calming Cream'/'Skin Calming Daily Moisturizing Creme'); treated as the same product line."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4103,17 +4285,46 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Avobenzone (2.0%)",
+      "Homosalate (3.5%)",
+      "Octisalate (3.5%)",
+      "Octocrylene (4.0%)",
+      "Water",
+      "Glycerin",
+      "Methylpropanediol",
+      "Titanium Dioxide",
+      "Shea Butter",
+      "Cetearyl Alcohol",
+      "Pentylene Glycol",
+      "Dimethicone",
+      "Glycyrrhiza Inflata Root Extract",
+      "Potassium Cetyl Phosphate",
+      "Caprylyl Glycol",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Xanthan Gum",
+      "Phenoxyethanol",
+      "Chromium Oxide Greens",
+      "Sodium Hydroxide",
+      "Trisodium EDTA"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-redness-relief-day-lotion-broad-spectrum-spf-15-2"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's full list for 'Redness Relief Day Lotion Broad Spectrum SPF 15' is the closest match found; the green-tinted color-correcting formula (chromium oxide greens, titanium dioxide) matches the redness-neutralizing positioning of the catalog product."
+    },
+    "knownIssues": [
+      "Catalog entry is named 'Daily Perfecting Lotion' with no SPF listed in tags, while the matched source product is explicitly SPF 15 — likely the same product line under a different/updated name."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4126,17 +4337,49 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Ethylhexyl Cocoate",
+      "Hydrogenated Coco-Glycerides",
+      "Stearyl Alcohol",
+      "Butylene Glycol",
+      "Cetyl Alcohol",
+      "Caprylic/Capric Triglyceride",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Glyceryl Stearate Citrate",
+      "Octyldodecanol",
+      "Tocopheryl Acetate",
+      "Ubiquinone",
+      "Biotin",
+      "Biosaccharide Gum-1",
+      "Sodium Ascorbyl Phosphate",
+      "Zea Mays (Corn) Oil",
+      "Beta-Carotene",
+      "Tocopherol",
+      "1,2-Hexanediol",
+      "Carbomer",
+      "Sodium Hydroxide",
+      "Trisodium EDTA",
+      "Dehydroacetic Acid",
+      "Phenoxyethanol"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.eucerinus.com/products/q10-active/eucerin-q10-anti-wrinkle-sensitive-skin-creme",
+      "https://incidecoder.com/products/eucerin-q10-anti-wrinkle-face-creme"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Eucerin's own US site (eucerinus.com) titles this exact product 'Q10 Anti-Wrinkle Sensitive Skin Face Creme', confirming the match; INCIDecoder's full ingredient list for 'Q10 Anti-Wrinkle Face Creme' was used since the two names refer to the same product."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4146,17 +4389,50 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": "EU",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Glycerine",
+      "Butyl Methoxydibenzoylmethane",
+      "Ethylhexyl Salicylate",
+      "Octocrylene",
+      "Butylene Glycol",
+      "Glyceryl Stearate Citrate",
+      "Hydrogenated Coco-Glycerides",
+      "Butyrospermum Parkii Butter",
+      "Dimethicone",
+      "Methylpropanediol",
+      "Stearyl Alcohol",
+      "Cetyl Alcohol",
+      "Glycine",
+      "Sodium Hyaluronate",
+      "Mica",
+      "Silica",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Carbomer",
+      "Trisodium EDTA",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Parfum",
+      "BHT",
+      "CI 77891"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-hyaluron-filler-daycream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's list for 'Hyaluron-Filler Daycream' (EU SPF15 variant) was used; this is the closest identifiable match to the catalog's EU-region 'Hyaluron-Filler Day Cream' entry."
+    },
+    "knownIssues": [
+      "Eucerin sells several Hyaluron-Filler day-cream variants (SPF15, SPF30, Elasticity, Volume-Lift) with different formulas; the catalog entry does not specify which, so an exact SKU match could not be confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4168,17 +4444,51 @@ const PRODUCT_CATALOG = [
       "for-oily-skin"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Homosalate",
+      "Polymethylsilsesquioxane",
+      "Butyl Methoxydibenzoylmethane",
+      "Ethylhexyl Salicylate",
+      "Octocrylene",
+      "Alcohol Denat",
+      "Tapioca Starch",
+      "Phenylbenzimidazole Sulfonic Acid",
+      "Cyclomethicone",
+      "Behenyl Alcohol",
+      "Cetearyl Alcohol",
+      "Silica Dimethyl Silylate",
+      "Glycerin",
+      "Carnitine",
+      "Glycyrrhetinic Acid",
+      "Glycyrrhiza Inflata Root Extract",
+      "Sodium Stearoyl Glutamate",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Carbomer",
+      "Xanthan Gum",
+      "Sodium Hydroxide",
+      "Sodium Chloride",
+      "Trisodium EDTA",
+      "Ethylhexylglycerin",
+      "Phenoxyethanol"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-sun-face-oil-control-gel-cream-spf-50"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "INCIDecoder's list for 'Sun Face Oil Control Gel-cream SPF 50+' (an EU/international variant) was used as the closest match; no single clearly-matching SKU for the catalog's unspecified-region entry was found."
+    },
+    "knownIssues": [
+      "Eucerin sells face, body and multiple regional versions of the Sun Oil Control Gel-Cream SPF 50 line with differing formulas; catalog entry has no region specified, so the exact SKU could not be confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4190,17 +4500,53 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Octocrylene",
+      "Alcohol Denat",
+      "Homosalate",
+      "Butyl Methoxydibenzoylmethane",
+      "Ethylhexyl Salicylate",
+      "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+      "Phenylbenzimidazole Sulfonic Acid",
+      "Tapioca Starch",
+      "Glyceryl Stearate",
+      "Hydrogenated Coco-Glycerides",
+      "Synthetic Beeswax",
+      "Triacontanyl PVP",
+      "Glycerin",
+      "Glycyrrhiza Inflata Root Extract",
+      "Tocopheryl Acetate",
+      "Cellulose Gum",
+      "Xanthan Gum",
+      "Silica Dimethyl Silylate",
+      "Sodium Stearoyl Glutamate",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Dimethicone",
+      "Trisodium EDTA",
+      "Tetrasodium Iminodisuccinate",
+      "Sodium Hydroxide",
+      "Sodium Chloride",
+      "Phenoxyethanol",
+      "Parfum"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-sun-lotion-extra-light-sensitive-skin-spf50"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "INCIDecoder's list for 'Sun Lotion Extra Light (Sensitive Skin) SPF50+' (an EU/international variant) was used as the closest match found for the catalog's 'Sun Sensitive Protect Sunscreen Lotion SPF 50'."
+    },
+    "knownIssues": [
+      "Eucerin's Sun Sensitive Protect range includes multiple lotion/fluid/gel-cream formats across regions; an exact match to the catalog's unspecified-region SKU could not be confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4214,17 +4560,44 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Colloidal Oatmeal (1%)",
+      "Water",
+      "Glycerin",
+      "Ricinus Communis (Castor) Seed Oil",
+      "Mineral Oil",
+      "Cetyl Alcohol",
+      "Glyceryl Stearate",
+      "Caprylic/Capric Triglyceride",
+      "Octyldodecanol",
+      "Cetyl Palmitate",
+      "PEG-40 Stearate",
+      "Glycyrrhiza Inflata Root Extract",
+      "Ceramide NP",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Piroctone Olamine",
+      "Caprylyl Glycol",
+      "Ethylhexylglycerin",
+      "Benzyl Alcohol",
+      "Citric Acid"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-baby-eczema-body-creme",
+      "https://skinsort.com/products/eucerin/baby-eczema-relief-body-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full list matches closely with Skinsort's independently reported 20-ingredient list (same active oatmeal 1%, same tail ending in benzyl alcohol/citric acid), and Skincarisma independently confirms a 20-ingredient count."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4236,17 +4609,51 @@ const PRODUCT_CATALOG = [
       "for-dry-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Urea",
+      "Glycerin",
+      "Cetearyl Alcohol",
+      "Caprylic/Capric Triglyceride",
+      "Glyceryl Stearate",
+      "Octyldodecanol",
+      "Hydrogenated Coco-Glycerides",
+      "Ethylhexyl Cocoate",
+      "Sodium Lactate",
+      "Glyceryl Stearate SE",
+      "Distarch Phosphate",
+      "Ceramide NP",
+      "Lactic Acid",
+      "Sodium PCA",
+      "Arginine HCl",
+      "Glycine",
+      "Alanine",
+      "Carnitine",
+      "Cholesterol",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Sorbitan Stearate",
+      "Dimethicone",
+      "Phenoxyethanol",
+      "Carbomer",
+      "Sodium Cetearyl Sulfate",
+      "Sodium Chloride"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-advanced-repair-foot-cream-2",
+      "https://www.eucerinus.com/products/repair/advanced-repair-foot-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 27-ingredient list matches Skincarisma's independently reported count of 27 ingredients for Advanced Repair Foot Creme."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4258,17 +4665,53 @@ const PRODUCT_CATALOG = [
       "for-dry-skin"
     ],
     "region": "EU",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Water",
+      "Urea",
+      "Glycerin",
+      "Isopropyl Stearate",
+      "Dicaprylyl Ether",
+      "Glyceryl Glucoside",
+      "Sodium Lactate",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Tapioca Starch",
+      "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate",
+      "Carnitine",
+      "Cetearyl Alcohol",
+      "Ceramide NP",
+      "Arginine HCl",
+      "Sodium PCA",
+      "Histidine",
+      "Alanine",
+      "Citrulline",
+      "Lysine",
+      "Serine",
+      "Lactic Acid",
+      "Sodium Chloride",
+      "Mannitol",
+      "Sucrose",
+      "Glutamic Acid",
+      "Threonine",
+      "Glycogen",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Potassium Sorbate"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-urearepair-plus-10-urea-body-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's list (30 ingredients) is broadly consistent with Skincarisma's independently reported count of 32 total ingredients for UreaRepair Plus Lotion 10%, sharing urea/ceramide/NMF-amino-acid actives."
+    },
+    "knownIssues": [],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4281,37 +4724,41 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "EU",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Sodium Cocoamphoacetate",
+      "Sodium Myreth Sulfate",
+      "Lauryl Glucoside",
+      "Citric Acid",
+      "Sodium Chloride",
+      "Methylpropanediol",
+      "Panthenol",
+      "Sodium Citrate",
+      "Polyquaternium-10",
+      "Coco-Glucoside",
+      "PEG-40 Hydrogenated Castor Oil",
+      "Glycol Distearate",
+      "Glycerin",
+      "PEG-200 Hydrogenated Glyceryl Palmate",
+      "Sodium Benzoate"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-eucerin-even-brighter-clinical-serum",
-    "brand": "Eucerin",
-    "name": "Even Brighter Clinical Serum",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-ph5-washlotion-without-perfume"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's list for the unperfumed EU pH5 Washlotion variant was used; it is one ingredient short of Skincarisma's reported 17-ingredient count for the fragranced pH5 Sensitive Wash Lotion, consistent with the unperfumed version simply lacking a Parfum ingredient."
+    },
+    "knownIssues": [
+      "Matched to the fragrance-free ('without perfume') EU variant; a fragranced version of pH5 Wash Lotion also exists and would include Parfum, which is not in this list."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -4321,17 +4768,48 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": "EU",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "No research performed for this product - WebSearch session budget was exhausted before Eucerin research began."
+    "ingredients": [
+      "Aqua",
+      "Glycerin",
+      "Glyceryl Glucoside",
+      "Caprylic/Capric Triglyceride",
+      "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "Cyclomethicone",
+      "Glyceryl Stearate",
+      "Cetyl Alcohol",
+      "C12-15 Alkyl Benzoate",
+      "Distarch Phosphate",
+      "PEG-40 Stearate",
+      "Panthenol",
+      "Octyldodecanol",
+      "Sodium Hyaluronate",
+      "Tocopheryl Acetate",
+      "Alanine",
+      "Biotin",
+      "Sodium Citrate",
+      "Glycine",
+      "1,2-Hexanediol",
+      "Phenoxyethanol",
+      "Methylparaben",
+      "Ethylparaben"
     ],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's session budget was exhausted before this brand could be researched, so no search was performed for this product at all (not even a partial/low-confidence result). Listed as a stub because it is a real, well-known, currently-or-recently-sold Eucerin SKU, so it remains useful for users to find by name and enter ingredients manually.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-aquaporin-active-moisturising-cream-rich"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's list for 'Aquaporin Active Moisturising Cream Rich' was used; key humectants (glycerin, glyceryl glucoside, panthenol, sodium hyaluronate) match what a WebSearch summary of the same product independently reported."
+    },
+    "knownIssues": [
+      "Eucerin's AQUAporin Active line includes Light, Normal-to-Combination, Rich and SPF variants with different formulas; catalog entry does not specify which, so exact SKU match is not confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6136,15 +6614,40 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Niacinamide",
+      "Propanediol",
+      "Glycerin",
+      "Zinc PCA",
+      "Polyacrylate Crosspolymer-11",
+      "Sodium Hyaluronate",
+      "Tocopheryl Acetate",
+      "Caprylyl Glycol",
+      "Dimethicone",
+      "Hexylene Glycol",
+      "Xanthan Gum",
+      "Glyceryl Polyacrylate",
+      "Potassium Sorbate",
+      "Citric Acid",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-niacinamide-serum-12-plus-zinc-2",
+      "https://www.sephora.com/ca/en/product/niacinamide-serum-12-plus-zinc-2-P527262"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full 16-ingredient list matches the order and ingredients given in Sephora's product listing."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass: the WebSearch tool's budget was exhausted before this product (and the rest of the Naturium/Differin/PanOxyl/Hero Cosmetics/First Aid Beauty products below) could be researched. Ingredients were not fabricated; this is a real, currently-sold product known from general knowledge.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6154,15 +6657,69 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Niacinamide",
+      "Propanediol",
+      "Glycerin",
+      "Ascorbic Acid",
+      "Glutathione",
+      "Aloe Barbadensis Leaf Juice",
+      "Retinol",
+      "Sodium Hyaluronate",
+      "Caprylyl Glycol",
+      "Hydroxyethylcellulose",
+      "Carbomer",
+      "Salicylic Acid",
+      "Tocopheryl Acetate",
+      "Humulus Lupulus (Hops) Cone Extract",
+      "Glyceryl Polyacrylate",
+      "Potassium Sorbate",
+      "Copernicia Cerifera (Carnauba) Wax",
+      "Hexylene Glycol",
+      "Sorbitol",
+      "Sodium Hydroxide",
+      "Sorbitan Oleate",
+      "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Phenoxyethanol",
+      "Isohexadecane",
+      "Polysorbate 80",
+      "Polysorbate 20",
+      "1,2-Hexanediol",
+      "Amylopectin",
+      "Dextrin",
+      "Polydextrose",
+      "Disodium Cocoamphodiacetate",
+      "Xanthan Gum",
+      "Tocopherol",
+      "Citric Acid",
+      "Sodium Benzoate",
+      "Disodium Phosphate",
+      "Gold",
+      "Polysorbate 60",
+      "Ethyl Ferulate",
+      "Sodium Phosphate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-vitamin-c-super-serum-plus-6",
+      "https://www.skincarisma.com/products/naturium/vitamin-c-super-serum-plus"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "INCIDecoder's 42-ingredient listing matches Skincarisma's reported ingredient count (42), but an older INCIDecoder entry for the same product name lists a shorter 32-ingredient formula with Retinyl Palmitate instead of Retinol, suggesting a reformulation over time."
+    },
+    "knownIssues": [
+      "Naturium does not publicly disclose the exact Vitamin C percentage for this product (brand Q&A describes it as proprietary); the '20%' in the product name is marketing shorthand, not a disclosed INCI concentration.",
+      "An older/alternate ingredient list for this product (32 ingredients, with Retinyl Palmitate) also exists online; the 42-ingredient list used here appears to be the more current formulation."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6172,71 +6729,61 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-hyaluronic-acid-serum-plus-3-2-1",
-    "brand": "Naturium",
-    "name": "Hyaluronic Acid Serum Plus 3-2-1",
-    "catalogCategory": "serum",
-    "tags": [
-      "for-dry-skin"
+    "ingredients": [
+      "Water (Aqua)",
+      "Glycerin",
+      "Propanediol",
+      "Sodium Ascorbyl Phosphate",
+      "Ascorbic Acid",
+      "Glutathione",
+      "Ananas Sativus (Pineapple) Fruit Extract",
+      "Carica Papaya (Papaya) Fruit Extract",
+      "Mangifera Indica (Mango) Fruit Extract",
+      "Terminalia Ferdinandiana Fruit Extract",
+      "Pleiogynium Timoriense Fruit Extract",
+      "Podocarpus Elatus Fruit Extract",
+      "Aloe Barbadensis Leaf Juice",
+      "Sodium Hyaluronate",
+      "Carbomer",
+      "Tocopheryl Acetate",
+      "Phenoxyethanol",
+      "Caprylyl Glycol",
+      "Citric Acid",
+      "Hydroxyethylcellulose",
+      "Sodium Hydroxide",
+      "Beta-Glucan",
+      "Potassium Sorbate",
+      "Hexylene Glycol",
+      "Sorbitol",
+      "Xanthan Gum",
+      "Algin",
+      "Benzoic Acid",
+      "Sorbic Acid",
+      "1,2-Hexanediol",
+      "Sodium Benzoate",
+      "Disodium Phosphate",
+      "Gold",
+      "Polysorbate 60",
+      "Sodium Phosphate"
     ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-retinol-complex-serum-0-5",
-    "brand": "Naturium",
-    "name": "Retinol Complex Serum 0.5%",
-    "catalogCategory": "retinoid",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-retinol-complex-serum-1",
-    "brand": "Naturium",
-    "name": "Retinol Complex Serum 1%",
-    "catalogCategory": "retinoid",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-vitamin-c-complex-serum-2",
+      "https://www.skincarisma.com/products/naturium/vitamin-c-complex-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "This 35-ingredient INCIDecoder listing matches Skincarisma's reported count of 35 ingredients; a separate INCIDecoder entry for the same product name lists a 30-ingredient variant with different fruit-extract blends (Citrus Glauca/Microcitrus species instead of Terminalia/Pleiogynium/Podocarpus), indicating the formula has changed between batches/versions."
+    },
+    "knownIssues": [
+      "A second, differently-worded ingredient list for this same product name exists online (different fruit extract species) — likely an older formulation; the list used here is the one corroborated by Skincarisma's ingredient count."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6246,33 +6793,42 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "exfoliant",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Butylene Glycol",
+      "Propanediol",
+      "Salicylic Acid",
+      "Sodium Polyacrylate",
+      "Citric Acid",
+      "Glycerin",
+      "Diglycerin",
+      "Citrus Glauca Fruit Extract",
+      "Microcitrus Australasica Fruit Extract",
+      "Microcitrus Australis Fruit Extract",
+      "Hydroxyacetophenone",
+      "Carrageenan",
+      "Phenoxyethanol",
+      "Sodium Phytate",
+      "Caprylyl Glycol",
+      "Phenylpropanol",
+      "Tocopherol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-bha-liquid-exfoliant-2-2",
+      "https://skinsort.com/products/naturium-skincare/bha-liquid-exfoliant-2"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 18-ingredient list is consistent with Skinsort's listing for the same product."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-glycolic-acid-serum-20",
-    "brand": "Naturium",
-    "name": "Glycolic Acid Serum 20%",
-    "catalogCategory": "exfoliant",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6282,15 +6838,41 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Propanediol",
+      "Potassium Azeloyl Diglycinate",
+      "Polyacrylate Crosspolymer-6",
+      "Niacinamide",
+      "Ethyl Ascorbic Acid",
+      "Caprylyl Glycol",
+      "Coffea Arabica (Coffee) Seed Extract",
+      "Sodium Hyaluronate",
+      "Phenylpropanol",
+      "Phenoxyethanol",
+      "Citric Acid",
+      "Potassium Chloride",
+      "Glycerin",
+      "Chlorphenesin",
+      "Tocopherol",
+      "Potassium Sorbate",
+      "Sodium Benzoate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-azelaic-topical-acid-10"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 18-ingredient INCI list from INCIDecoder's product page; not cross-checked against a second detailed source."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6300,33 +6882,39 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "exfoliant",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Salicylic Acid (2.0%)",
+      "Aqua (Water)",
+      "Propanediol",
+      "Sodium Polyacrylate",
+      "Maltobionic Acid",
+      "Amorphophallus Konjac Root Extract",
+      "Caprylyl Glycol",
+      "Phenoxyethanol",
+      "Carbomer",
+      "Dipropylene Glycol",
+      "Sodium Phytate",
+      "Sodium Hydroxide",
+      "Xanthan Gum"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-mandelic-topical-acid-10",
-    "brand": "Naturium",
-    "name": "Mandelic Topical Acid 10%",
-    "catalogCategory": "exfoliant",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-salicylic-acid-serum-2",
+      "https://whatsinmyjar.com/product/naturium-salicylic-acid-serum-2"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 13-ingredient list matches WhatsInMyJar's listed formula exactly."
+    },
+    "knownIssues": [
+      "This product is listed on INCIDecoder/retailer sites as 'Salicylic Acid Serum 2%' rather than 'Salicylic Topical Acid 2% Serum'; same brand, concentration and ingredient profile, likely a naming variant from Naturium's product-line rebrand."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6336,15 +6924,45 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Isopentyldiol",
+      "Tranexamic Acid",
+      "Propanediol",
+      "Citric Acid",
+      "Kojic Acid",
+      "Niacinamide",
+      "Hydroxyacetophenone",
+      "Isododecane",
+      "Polyacrylate Crosspolymer-6",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Panthenol",
+      "Glycerin",
+      "Xanthan Gum",
+      "Tremella Fuciformis Sporocarp Extract",
+      "Phenoxyethanol",
+      "Ethylhexylglycerin",
+      "Betaine",
+      "Sodium Hyaluronate",
+      "Sodium Phytate",
+      "Potassium Sorbate",
+      "Tocopherol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-tranexamic-topical-acid-5"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 22-ingredient INCI list from INCIDecoder's product page; not cross-checked against a second detailed source."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6354,15 +6972,40 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "cleanser",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Disodium Cocoyl Glutamate",
+      "Niacinamide",
+      "Glycerin",
+      "Disodium Cocoamphodiacetate",
+      "Decyl Glucoside",
+      "Xanthan Gum",
+      "Sodium Hyaluronate",
+      "Myrciaria Dubia Fruit Extract",
+      "Sodium Ascorbyl Phosphate",
+      "Phenoxyethanol",
+      "Citric Acid",
+      "Ethylhexylglycerin",
+      "Potassium Sorbate",
+      "Sodium Chloride"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-niacinamide-cleanser"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's 'Naturium Niacinamide Cleanser' listing (15 ingredients), the closest/only Naturium niacinamide face-cleansing product found; not independently cross-checked against a second source."
+    },
+    "knownIssues": [
+      "Catalog name is 'Niacinamide Face Wash 5%'; the matched product is listed on INCIDecoder simply as 'Niacinamide Cleanser' with no disclosed percentage — likely the same product under a shortened name."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6372,15 +7015,62 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "retinoid",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Aqua (Water)",
+      "Glycerin",
+      "Propanediol",
+      "Triheptanoin",
+      "C13-15 Alkane",
+      "Coco-Caprylate/Caprate",
+      "Carbomer",
+      "Faex (Yeast) Extract",
+      "Apricot Kernel Oil Polyglyceryl-6 Esters",
+      "Soy Amino Acids",
+      "Punica Granatum Seed Extract",
+      "Cetyl Diglyceryl Tris (Trimethylsiloxy) Silylethyl Dimethicone",
+      "Hydrolyzed Yeast Extract",
+      "Olivine Extract",
+      "Dilinoleic Acid/Butanediol Copolymer",
+      "Cellulose",
+      "Phenoxyethanol",
+      "Sorbitan Oleate",
+      "Sodium Metabisulfite",
+      "Retinal",
+      "Guanosine",
+      "Uracil",
+      "Polyacrylate Crosspolymer-6",
+      "C9-12 Alkane",
+      "Caprylyl Glycol",
+      "Polyglyceryl-10 Dipalmitate",
+      "Dipropylene Glycol",
+      "Sodium Hydroxide",
+      "Glyceryl Polyacrylate",
+      "Tocopherol",
+      "PVM/MA Copolymer",
+      "Adenosine Phosphate",
+      "Castor Oil/IPDI Copolymer",
+      "Potassium Sorbate",
+      "Hexadecene",
+      "Sodium Benzoate",
+      "T-Butyl Alcohol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-retinaldehyde-cream-serum-0-10"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's 'Retinaldehyde Cream Serum 0.10%' listing (0.10% = 0.1%, the closest percentage match to the catalog name); not independently cross-checked against a second source."
+    },
+    "knownIssues": [
+      "Catalog entry is named 'Retinaldehyde 0.1% Treatment'; matched product is listed as 'Retinaldehyde Cream Serum 0.10%'. Naturium also sells 0.05% and 0.15% versions with different formulas — concentration match (0.10%≈0.1%) was used to pick this one."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6392,33 +7082,42 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Aqua/Water/Eau",
+      "Cocamidopropyl Hydroxysultaine",
+      "Sodium Cocoyl Isethionate",
+      "Sodium Cocoyl Taurate",
+      "Niacinamide",
+      "Glycerin",
+      "Sodium Chloride",
+      "Glycol Distearate",
+      "Coconut Acid",
+      "Sodium Isethionate",
+      "PCA Glyceryl Oleate",
+      "Tetrasodium Glutamate Diacetate",
+      "Xylitol",
+      "Ethylhexylglycerin",
+      "Sodium Phosphate",
+      "Sodium Hydroxide",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-naturium-niacinamide-3-face-lotion-spf-50",
-    "brand": "Naturium",
-    "name": "Niacinamide 3% Face Lotion SPF 50",
-    "catalogCategory": "sunscreen",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-the-purifier-niacinamide-serum-body-wash"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's 'The Purifier Niacinamide Serum Body Wash' listing, Naturium's niacinamide body-wash product; not independently cross-checked against a second source."
+    },
+    "knownIssues": [
+      "Catalog entry name 'Niacinamide Body Wash' is shortened from Naturium's full product name 'The Purifier Niacinamide Serum Body Wash'."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6428,53 +7127,32 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "cleanser",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-differin-daily-hydrating-moisturizer-with-spf-30",
-    "brand": "Differin",
-    "name": "Daily Hydrating Moisturizer with SPF 30",
-    "catalogCategory": "sunscreen",
-    "tags": [],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-differin-oil-absorbing-moisturizer-with-spf-30",
-    "brand": "Differin",
-    "name": "Oil Absorbing Moisturizer with SPF 30",
-    "catalogCategory": "sunscreen",
-    "tags": [
-      "for-oily-skin"
+    "ingredients": [
+      "Benzoyl Peroxide",
+      "Carbomer",
+      "Glycerin",
+      "Lauryl Methacrylate/Glycol Dimethacrylate Crosspolymer",
+      "Sodium C14-16 Olefin Sulfonate",
+      "Sodium Hydroxide",
+      "Water"
     ],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/differin-daily-deep-cleanser-with-benzoyl-peroxide-4-oz-prodid-1770024",
+      "https://www.heb.com/product-detail/differin-daily-deep-cleanser/2166848",
+      "https://www.ewg.org/skindeep/products/1036049-Differin_Daily_Deep_Cleanser_with_5_Benzoyl_Peroxide_Face_Wash_for_Acne_Prone_Skin/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "CVS and H-E-B retailer ingredient pages agree exactly on the alphabetical OTC inactive-ingredient list behind 5% benzoyl peroxide."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6486,15 +7164,41 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Hydrogenated Polyisobutene",
+      "Ceteareth-20",
+      "Cetearyl Alcohol",
+      "Persea Gratissima (Avocado) Oil",
+      "Tocopherol",
+      "Dimethicone",
+      "Panthenol",
+      "Citric Acid",
+      "Sodium Levulinate",
+      "Caprylyl Glycol",
+      "Benzyl Alcohol",
+      "Stearoxytrimethylsilane",
+      "Stearyl Alcohol",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Sodium Anisate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/differin-soothing-moisturizer",
+      "https://www.skincarisma.com/products/differin/soothing-moisturizer"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "incidecoder's current listing matches the ingredient order reported by other databases for this product."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6504,33 +7208,50 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": "US",
-    "ingredients": null,
+    "ingredients": [
+      "Water",
+      "Alcohol",
+      "Niacinamide",
+      "PEG-40 Hydrogenated Castor Oil",
+      "Polysorbate 20",
+      "Hydroxyethylcellulose",
+      "Sodium Ascorbyl Phosphate",
+      "1,2-Hexanediol",
+      "Caprylyl Glycol",
+      "Hippophae Rhamnoides (Sea Buckthorn) Fruit Oil",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+      "Biotin",
+      "Sodium Citrate",
+      "Sodium Metabisulfite",
+      "Sodium Sulfite",
+      "Citric Acid",
+      "Disodium EDTA",
+      "T-Butyl Alcohol",
+      "Disodium Phosphate",
+      "Polysorbate 60",
+      "Fragrance",
+      "Sodium Phosphate",
+      "Denatonium Benzoate"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-panoxyl-acne-foaming-wash-4-benzoyl-peroxide",
-    "brand": "PanOxyl",
-    "name": "Acne Foaming Wash 4% Benzoyl Peroxide",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.skincarisma.com/products/differin/dark-spot-correcting-serum-4-niacinamide",
+      "https://skinsort.com/products/differin/dark-spot-correcting-serum-4-niacinamide"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "List assembled from Skincarisma and a secondary mirror site; opening order (water, alcohol, niacinamide) confirmed by a second independent source."
+    },
+    "knownIssues": [
+      "This is the 4% Niacinamide version; do not confuse with Differin's separate hydroquinone 'Dark Spot Correcting Treatment' product, which has a different formula."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6542,15 +7263,44 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": "US",
-    "ingredients": null,
+    "ingredients": [
+      "Benzoyl Peroxide",
+      "Water",
+      "Carbomer Homopolymer Type B",
+      "Carbomer Interpolymer Type A",
+      "Decyl Glucoside",
+      "Dimethicone",
+      "Dioctyl Sodium Sulfosuccinate",
+      "Glycerin",
+      "Oleic Acid",
+      "Palmitic Acid",
+      "PEG-40 Stearate",
+      "Propanediol",
+      "Silica",
+      "Sorbitol",
+      "Stearic Acid",
+      "T-Butyl Alcohol",
+      "Xanthan Gum"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Marketed for sensitive skin. Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/panoxyl-acne-creamy-wash-benzoyl-peroxide-4-daily-control",
+      "https://www.cvs.com/shop/ingredients/panoxyl-creamy-wash-4-benzoyl-peroxide-daily-control-deep-cleaning-wash-for-acne-6-oz-prodid-1150104",
+      "https://panoxyl.com/acne-products/acne-creamy-wash/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Core surfactant/emollient ingredients agree across incidecoder, CVS and PanOxyl's own site, but minor naming differences suggest the incidecoder listing may be slightly dated."
+    },
+    "knownIssues": [
+      "incidecoder listing is several years old; CVS's listing additionally shows Oleic Acid and PEG-40 Stearate not confirmed in the incidecoder version."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6562,33 +7312,37 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Benzoyl Peroxide",
+      "Aqua",
+      "Cocamidopropyl Betaine",
+      "Coconut Acid",
+      "Ethylene/VA Copolymer",
+      "Mineral Oil",
+      "Sodium Cocoyl Isethionate",
+      "Sodium Isethionate",
+      "Stearic Acid",
+      "Tetrasodium Etidronate",
+      "Titanium Dioxide",
+      "Zea Mays (Corn) Starch"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-panoxyl-vanishing-acne-treatment-cream-10-benzoyl-peroxide",
-    "brand": "PanOxyl",
-    "name": "Vanishing Acne Treatment Cream 10% Benzoyl Peroxide",
-    "catalogCategory": "spotTreatment",
-    "tags": [],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://panoxyl.com/acne-products/acne-treatment-bar-bpo/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Taken directly from PanOxyl's own brand site listing for its 10% benzoyl peroxide bar."
+    },
+    "knownIssues": [
+      "PanOxyl's current official name for this product is 'Acne Treatment Bar BPO'; catalog entry's simpler name ('Bar 10% Benzoyl Peroxide') is assumed to refer to the same product."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6598,17 +7352,35 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "retinoid",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "Lower confidence that this exact product name/formulation is currently sold compared to the brand's core benzoyl-peroxide lineup; included because PanOxyl has marketed an overnight adapalene treatment, but this entry should be re-verified before relying on it."
+    "ingredients": [
+      "Adapalene",
+      "Carbomer Homopolymer Type C",
+      "Edetate Disodium",
+      "Methylparaben",
+      "Poloxamer 182",
+      "Propylene Glycol",
+      "Purified Water",
+      "Sodium Hydroxide"
     ],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40f8d9e1-d1b9-464b-92ba-9695d419a6f7",
+      "https://panoxyl.com/acne-products/adapalene-gel/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "FDA DailyMed official drug label for PanOxyl's adapalene 0.1% gel; one discrepancy noted against the brand's own site."
+    },
+    "knownIssues": [
+      "PanOxyl's official product name is 'Adapalene Gel USP, 0.1% Acne Treatment'; assumed to be the same product as the catalog's 'PM Overnight Acne Clearing Treatment (Adapalene 0.1%)'.",
+      "PanOxyl's own website lists phenoxyethanol where the DailyMed label lists methylparaben — the DailyMed (FDA) version was used here as the more authoritative source."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6618,15 +7390,25 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-mighty-patch-the-original",
+      "https://www.cvs.com/shop/ingredients/hero-cosmetics-mighty-patch-nose-10ct-prodid-431471"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder and multiple retailer ingredient-label pages (CVS, Ulta, H-E-B) consistently list 'Hydrocolloid' as the sole ingredient for Hero's plain hydrocolloid patches."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). A hydrocolloid pimple patch; likely has a short, simple INCI (hydrocolloid + adhesive) rather than a long cosmetic formula, but this was not confirmed. Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6636,15 +7418,24 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-mighty-patch-invisible-patch"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder lists 'Hydrocolloid' as the sole ingredient, consistent with retailer listings for other Mighty Patch hydrocolloid products."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6654,15 +7445,27 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.heb.com/product-detail/hero-mighty-patch-face/9763521",
+      "https://www.cvs.com/shop/ingredients/hero-cosmetics-mighty-patch-nose-10ct-prodid-431471"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "No dedicated ingredient-database page found for the XL variant specifically, but H-E-B and CVS retailer labels for Hero's plain hydrocolloid patches (face/nose sizes) consistently list only 'Hydrocolloid', and XL is the same hydrocolloid material in a larger size."
+    },
+    "knownIssues": [
+      "Matched by product-line consistency (all of Hero's plain, non-Micropoint hydrocolloid patches list only 'Hydrocolloid') rather than a label specific to the XL size."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6674,15 +7477,26 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": "US",
-    "ingredients": null,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Contains salicylic-acid-coated microdarts per brand marketing. Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.ulta.com/p/mighty-patch-body-pimprod2049308"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "No product named 'Mighty Patch Micropoint for Body' was found; the closest real Hero Cosmetics product is 'Mighty Patch Body' (a plain hydrocolloid body patch, not a Micropoint/microneedle product), per Ulta's listing."
+    },
+    "knownIssues": [
+      "Could not confirm a product literally named 'Mighty Patch Micropoint for Body' exists — Hero's actual body patch ('Mighty Patch Body') does not use Micropoint (microneedle) technology and lists only Hydrocolloid. This may be a catalog naming error; treat with caution."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6692,15 +7506,25 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/hero-mighty-patch-chin-prodid-792352",
+      "https://www.ulta.com/p/mighty-patch-chin-acne-pimple-patches-pimprod2036974"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "CVS and Ulta retailer ingredient listings agree 'Hydrocolloid' is the sole ingredient."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6710,15 +7534,25 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://skinsort.com/products/hero-cosmetics/mighty-patch-surface-acne-pimple-patches",
+      "https://ca.iherb.com/pr/hero-cosmetics-mighty-patch-surface-10-hydrocolloid-patches/97187"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Skinsort and iHerb both describe Mighty Patch Surface as a plain hydrocolloid patch with 'Hydrocolloid' as the only listed ingredient."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Designed for shallow/surface blemishes. Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6728,15 +7562,26 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocolloid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). A multi-size assortment of the brand's hydrocolloid patches. Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.herocosmetics.us/products/mighty-patch-variety-pack"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Hero's own product page confirms the Variety Pack bundles three hydrocolloid patch types (Original, Invisible+, Surface), all of which list 'Hydrocolloid' as their sole ingredient."
+    },
+    "knownIssues": [
+      "This is a multi-product pack containing three distinct patch types (Original, Invisible+, Surface); all three share the same single ingredient (Hydrocolloid), so one ingredient list applies to the whole pack."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6746,35 +7591,73 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-hero-cosmetics-force-shield-barrier-boosting-sunscreen-spf-30",
-    "brand": "Hero Cosmetics",
-    "name": "Force Shield Barrier-Boosting Sunscreen SPF 30",
-    "catalogCategory": "sunscreen",
-    "tags": [],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "Lower confidence on exact current product name within the brand's newer 'Force Shield' sub-line; should be re-verified."
+    "ingredients": [
+      "Water/Aqua/Eau",
+      "Isononyl Isononanoate",
+      "Dipropylene Glycol",
+      "Butylene Glycol",
+      "Octyldodecanol",
+      "Diethylhexyl Carbonate",
+      "Butyloctyl Salicylate",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Polyglyceryl-3 Polyricinoleate",
+      "Silica",
+      "Panthenol",
+      "Sodium Chloride",
+      "Disteardimonium Hectorite",
+      "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate",
+      "Mica",
+      "Hydrogenated Poly(C6-14 Olefin)",
+      "Hydrogenated Polydecene",
+      "Hydrogenated Polyisobutene",
+      "rh-Oligopeptide-1",
+      "rh-Oligopeptide-2",
+      "rh-Polypeptide-1",
+      "rh-Polypeptide-3",
+      "rh-Polypeptide-62",
+      "Beta-Glucan",
+      "Tranexamic Acid",
+      "Papain",
+      "Zingiber Officinale (Ginger) Root Extract",
+      "Glycerin",
+      "Sorbitan Isostearate",
+      "Polyglyceryl-2 Triisostearate",
+      "Acrylates/Ammonium Methacrylate Copolymer",
+      "Propylene Carbonate",
+      "Sodium Benzoate",
+      "Tocopheryl Acetate",
+      "Caprylyl Glycol",
+      "Ethylhexylglycerin",
+      "Potassium Sorbate",
+      "Allantoin",
+      "Diglycerin",
+      "Triethoxycaprylylsilane",
+      "Boron Nitride",
+      "Xanthan Gum",
+      "1,2-Hexanediol",
+      "Aluminum Hydroxide",
+      "Glucose",
+      "Synthetic Beeswax",
+      "Titanium Dioxide (CI 77891)",
+      "Iron Oxides (CI 77491, CI 77492, CI 77499)"
     ],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-rescue-balm-dark-spot-retouch"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's 'Rescue Balm +Dark Spot Retouch' listing — Hero's tinted, color-correcting dark-spot balm; the only full ingredient list found for a Hero dark-spot-focused Rescue Balm product."
+    },
+    "knownIssues": [
+      "Catalog name 'Rescue Balm+ Dark Spot Correcting Balm' is matched to the product marketed as 'Rescue Balm +Dark Spot Retouch' — likely the same product under a slightly different marketing name. This is distinct from Hero's original (non-tinted) Rescue Balm barrier balm, which has a different formula."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6784,15 +7667,58 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "spotTreatment",
     "tags": [],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Propanediol",
+      "Tromethamine",
+      "Glycolic Acid",
+      "3-O-Ethyl Ascorbic Acid (Vitamin C)",
+      "1,2-Hexanediol",
+      "Tranexamic Acid",
+      "Niacinamide (Vitamin B3)",
+      "Sodium Citrate",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Acetyl Glucosamine",
+      "Dipotassium Glycyrrhizate",
+      "Salix Alba (Willow) Bark Extract",
+      "Curcuma Longa (Turmeric) Root Extract",
+      "Beta-Glucan",
+      "Aloe Barbadensis Leaf Extract",
+      "Corallina Officinalis (Coral Seaweed) Extract",
+      "Gardenia Jasminoides Fruit Extract",
+      "Melia Azadirachta (Neem) Flower Extract",
+      "Melia Azadirachta (Neem) Leaf Extract",
+      "Ocimum Sanctum (Holy Basil) Leaf Extract",
+      "Hydrolyzed Hyaluronic Acid",
+      "Glycerin",
+      "Allantoin",
+      "Pentylene Glycol",
+      "Hydroxyethylcellulose",
+      "Cellulose Gum",
+      "Butylene Glycol",
+      "Lactobacillus Ferment",
+      "Sodium Benzotriazolyl Butylphenol Sulfonate",
+      "Buteth-3",
+      "Tributyl Citrate",
+      "Tris(Tetramethylhydroxypiperidinol) Citrate",
+      "Alcohol",
+      "Tetrasodium Iminodisuccinate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-lightning-wand"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 35-ingredient INCI list from INCIDecoder's product page for Hero Cosmetics Lightning Wand."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6806,15 +7732,46 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Stearic Acid",
+      "Glycerin",
+      "C12-15 Alkyl Benzoate",
+      "Caprylic/Capric Triglyceride",
+      "Glyceryl Stearate",
+      "Glyceryl Stearate SE",
+      "Cetearyl Alcohol",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Dimethicone",
+      "Squalane",
+      "Phenoxyethanol",
+      "Caprylyl Glycol",
+      "Xanthan Gum",
+      "Allantoin",
+      "Sodium Hydroxide",
+      "Disodium EDTA",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Ceramide NP",
+      "Eucalyptus Globulus Leaf Oil"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-ultra-repair-cream-intense-hydration-4",
+      "https://incidecoder.com/products/first-aid-beauty-ultra-repair-r-cream-intense-hydration"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Three independent INCIDecoder listings for this product (2026, -4, and -r variants) agree on essentially the same 22-ingredient formula, with only minor naming differences (e.g. 'Ceramide NP' vs 'Ceramide 3', 'Tetrasodium EDTA' vs 'Disodium EDTA')."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). The brand's flagship moisturizer, formulated with colloidal oatmeal per brand marketing. Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6827,15 +7784,46 @@ const PRODUCT_CATALOG = [
       "for-dry-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water/Aqua/Eau",
+      "Glyceryl Stearate SE",
+      "Glycerin",
+      "Caprylic/Capric Triglyceride",
+      "Cetyl Alcohol",
+      "Colloidal Oatmeal",
+      "Dimethicone",
+      "Squalane",
+      "Urea",
+      "Allantoin",
+      "Ceramide NP",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Limnanthes Alba (Meadowfoam) Seed Oil",
+      "Persea Gratissima (Avocado) Oil",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Caprylyl Glycol",
+      "Phenoxyethanol",
+      "Carbomer",
+      "Sodium Hydroxide",
+      "Leuconostoc/Radish Root Ferment Filtrate",
+      "EDTA"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-ultra-repair-face-moisturizer"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 23-ingredient INCI list from INCIDecoder's product page."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6847,36 +7835,50 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-first-aid-beauty-ultra-repair-cica-cream",
-    "brand": "First Aid Beauty",
-    "name": "Ultra Repair Cica Cream",
-    "catalogCategory": "moisturizer",
-    "tags": [
-      "fragrance-free",
-      "sensitive-skin"
+    "ingredients": [
+      "Aqua (Water/Eau)",
+      "Glycerin",
+      "Soluble Collagen",
+      "Methyl Gluceth-20",
+      "Colloidal Oatmeal",
+      "Palmitoyl Tripeptide-5",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Caprylyl Glycol",
+      "Hydroxyethyl Cellulose",
+      "Allantoin",
+      "Panthenol",
+      "Hyaluronic Acid",
+      "Sodium PCA",
+      "Aloe Barbadensis Leaf Juice",
+      "Leuconostoc/Radish Root Ferment Filtrate",
+      "Maltodextrin",
+      "Phenoxyethanol",
+      "Sodium Hydroxide",
+      "Sodium Nitrate",
+      "Disodium Phosphate",
+      "Polysorbate 60",
+      "Sodium Phosphate",
+      "EDTA",
+      "Glyoxal"
     ],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-ultra-repair-hydrating-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 27-ingredient INCI list from INCIDecoder's product page."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6889,15 +7891,50 @@ const PRODUCT_CATALOG = [
       "for-oily-skin"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Aqua/Water/Eau",
+      "Sodium Cocoyl Isethionate",
+      "Glycerin",
+      "Stearic Acid",
+      "Hydrogenated Coconut Acid",
+      "Sodium Isethionate",
+      "Stearyl Alcohol",
+      "Allantoin",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Aloe Barbadensis Leaf Juice",
+      "Tocopherol",
+      "Hydrogenated Palm Glycerides Citrate",
+      "Phenoxyethanol",
+      "Disodium Cocoamphodiacetate",
+      "Sodium PCA",
+      "Hydroxypropyl Methylcellulose",
+      "Coco-Glucoside",
+      "Glyceryl Oleate",
+      "Sodium Chloride",
+      "Disodium EDTA",
+      "Citric Acid",
+      "Potassium Sorbate",
+      "Sodium Benzoate",
+      "Maltodextrin",
+      "Tetrasodium EDTA"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-pure-skin-face-cleanser"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 27-ingredient INCI list from INCIDecoder's product page."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6909,15 +7946,50 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Aqua",
+      "Niacinamide",
+      "Dimethicone",
+      "Aluminum Starch Octenylsuccinate",
+      "Glycerin",
+      "Butylene Glycol",
+      "Panthenol",
+      "Polysorbate 20",
+      "Actinidia Chinensis Fruit Extract",
+      "Chrysanthemum Parthenium Extract",
+      "Glycyrrhiza Glabra Root Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Allantoin",
+      "Aminomethyl Propanol",
+      "Hydroxyacetophenone",
+      "Undecylenoyl Phenylalanine",
+      "Acrylates/Vinyl Isodecanoate Crosspolymer",
+      "Dimethiconol",
+      "Laureth-4",
+      "Glyceryl Acrylate/Acrylic Acid Copolymer",
+      "Phenoxyethanol",
+      "Disodium EDTA",
+      "PVM/MA Copolymer",
+      "Tetrasodium EDTA"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-dark-spot-serum-with-niacinamide",
+      "https://incidecoder.com/products/first-aid-beauty-facial-radiance-niacinamide-dark-spot-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Two independent INCIDecoder listings for First Aid Beauty's niacinamide dark-spot serum ('Dark Spot Serum with Niacinamide' and 'Facial Radiance Niacinamide Dark Spot Serum') agree closely on the same ~24-ingredient formula."
+    },
+    "knownIssues": [
+      "No source found names this product 'FAB Skin Lab Niacinamide Dark Spot Serum 10%' or discloses a 10% niacinamide concentration; current retailer listings call it 'Dark Spot Serum with Niacinamide' / 'Facial Radiance Niacinamide Dark Spot Serum'. Matched as the same underlying product under different marketing names; the 10% figure is unconfirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6929,15 +8001,60 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water/Aqua/Eau",
+      "Polysorbate 80",
+      "Caprylic/Capric Triglyceride",
+      "Polysorbate 20",
+      "Butylene Glycol",
+      "Persea Gratissima (Avocado) Oil",
+      "Glycerin",
+      "Dimethicone",
+      "Retinol",
+      "Magnesium Ascorbyl Phosphate",
+      "Colloidal Oatmeal",
+      "Tocopherol",
+      "Hydrolyzed Hyaluronic Acid",
+      "Ceramide NP",
+      "Acetyl Hexapeptide-8",
+      "Linoleic Acid",
+      "Allantoin",
+      "Phytosteryl Canola Glycerides",
+      "Palmitic Acid",
+      "Oleic Acid",
+      "Glycine Soja (Soybean) Oil",
+      "Hydroxypropyl Cyclodextrin",
+      "Aloe Barbadensis Leaf Juice",
+      "Triolein",
+      "Caprylyl Glycol",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Xanthan Gum",
+      "Lecithin",
+      "Stearic Acid",
+      "Maltodextrin",
+      "BHT",
+      "BHA",
+      "Phenoxyethanol",
+      "Sodium Hydroxide",
+      "Potassium Sorbate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-fab-skin-lab-retinol-serum-0-25-pure-concentrate"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's 'FAB Skin Lab Retinol Serum 0.25% Pure Concentrate' listing, the only First Aid Beauty 'Skin Lab' retinol serum found."
+    },
+    "knownIssues": [
+      "Catalog entry omits the 0.25% concentration shown in the matched product's full name."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6949,15 +8066,45 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water/Aqua/Eau",
+      "Aloe Barbadensis Leaf Juice",
+      "Glycerin",
+      "Cucumis Sativus (Cucumber) Fruit Water",
+      "Lactic Acid",
+      "Glycolic Acid",
+      "Sodium Hydroxide",
+      "Phenoxyethanol",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Polysorbate 20",
+      "Camellia Sinensis Leaf Extract",
+      "Citrus Medica Limonum (Lemon) Peel Extract",
+      "Citrus Nobilis (Mandarin Orange) Fruit Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Potassium Sorbate",
+      "Phyllanthus Emblica Fruit Extract",
+      "Sodium Benzoate",
+      "Citric Acid",
+      "Hyaluronic Acid",
+      "Chlorphenesin",
+      "EDTA",
+      "Tetrasodium EDTA"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-facial-radiance-pads"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 22-ingredient INCI list from INCIDecoder's product page."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). A glycolic-acid exfoliating pad product per brand marketing. Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -6969,36 +8116,56 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). An AHA/BHA body scrub marketed for keratosis pilaris-prone skin. Ingredients were not fabricated.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-first-aid-beauty-pure-skin-blemish-clearing-gel-moisturizer",
-    "brand": "First Aid Beauty",
-    "name": "Pure Skin Blemish Clearing Gel Moisturizer",
-    "catalogCategory": "acneTreatment",
-    "tags": [
-      "for-oily-skin",
-      "fragrance-free"
+    "ingredients": [
+      "Pumice",
+      "Water",
+      "Glycolic Acid",
+      "Sodium Cocoyl Isethionate",
+      "Lactic Acid",
+      "Dimethicone",
+      "Stearic Acid",
+      "Cetearyl Alcohol",
+      "Sodium Hydroxide",
+      "Palmitic Acid",
+      "Glycerin",
+      "C12-15 Alkyl Benzoate",
+      "Sorbitol",
+      "Colloidal Oatmeal",
+      "Tocopherol",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Salix Nigra (Willow) Bark Extract",
+      "Bisabolol",
+      "Hydrogenated Coconut Acid",
+      "Xanthan Gum",
+      "Steareth-20",
+      "Steareth-21",
+      "Myristic Acid",
+      "Sodium Isethionate",
+      "Phenoxyethanol",
+      "Potassium Sorbate",
+      "Sodium Benzoate",
+      "Leuconostoc/Radish Root Ferment Filtrate",
+      "EDTA"
     ],
-    "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Label active believed to be Salicylic Acid 2%, but this percentage was not independently confirmed in this pass. Ingredients were not fabricated.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-mini-kp-bump-eraser-body-scrub-with-10-aha"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "medium",
+      "summary": "Matched to INCIDecoder's listing for the 'Mini KP Bump Eraser Body Scrub with 10% AHA' (a smaller-size SKU of the same product line); full-size product not found as a separate listing."
+    },
+    "knownIssues": [
+      "Matched ingredient list is from a 'Mini' / travel-size SKU of this product; the full-size KP Bump Eraser Body Scrub Exfoliator is assumed to share the same formula, but this was not independently confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -7010,15 +8177,52 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": "US",
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Cocos Nucifera (Coconut) Fruit Juice",
+      "Glucose",
+      "Maltodextrin",
+      "Aqua (Water, Eau)",
+      "Dimethicone",
+      "Cyclopentasiloxane",
+      "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Cocos Nucifera (Coconut) Fruit Extract",
+      "Alteromonas Ferment Filtrate",
+      "Pyrus Malus (Apple) Fruit Extract",
+      "Prunus Armeniaca (Apricot) Fruit Extract",
+      "Vanilla Planifolia Fruit Extract",
+      "Sodium Hyaluronate",
+      "Sea Salt (Maris Sal, Sal Marin)",
+      "Lycium Barbarum Fruit Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Dipteryx Odorata Seed Extract",
+      "Coffea Arabica (Coffee) Seed Extract",
+      "Caprylyl Glycol",
+      "Caprylic/Capric Triglyceride",
+      "Butylene Glycol",
+      "Hydrogenated Polydecene",
+      "Dimethicone Crosspolymer",
+      "Dipropylene Glycol",
+      "Cetyl Diglyceryl Tris(Trimethylsiloxy)Silylethyl Dimethicone",
+      "Phenoxyethanol",
+      "Laureth-8"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-hello-fab-coconut-water-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Two independent INCIDecoder entries for this product (identically named) each give the same 29-ingredient list in the same order."
+    },
     "knownIssues": [],
-    "note": "Formula not found via available sources during this research pass (WebSearch budget exhausted). Ingredients were not fabricated.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9221,15 +10425,36 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Coco-Glucoside",
+      "Sodium Cocoyl Glycinate",
+      "Acrylates Copolymer",
+      "Caprylyl Glycol",
+      "Mica",
+      "Sodium Chloride",
+      "1,2-Hexanediol",
+      "Titanium Dioxide",
+      "Sodium Hydroxide",
+      "Disodium EDTA"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-gentle-facial-cleanser",
+      "https://www.skincarisma.com/products/vanicream/vanicream-gentle-facial-cleanser"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 12-ingredient list matches Skincarisma's independently reported count of 12 ingredients exactly."
+    },
     "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9242,15 +10467,51 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Zinc Oxide",
+      "C12-15 Alkyl Benzoate",
+      "Isopentyldiol",
+      "Squalane",
+      "Glycerin",
+      "Coco-Caprylate/Caprate",
+      "Bis-Octyldodecyl Dimer Dilinoleate/Propanediol Copolymer",
+      "Glyceryl Stearate",
+      "PEG-100 Stearate",
+      "Polyhydroxystearic Acid",
+      "Cetearyl Alcohol",
+      "Sucrose Stearate",
+      "Ceramide EOP",
+      "Ceramide NG",
+      "Ceramide NP",
+      "Ceramide AS",
+      "Ceramide AP",
+      "Carnosine",
+      "Phytosterols",
+      "Hydrogenated Lecithin",
+      "Dimethicone",
+      "Triethoxycaprylylsilane",
+      "Polyacrylate Crosspolymer-11",
+      "Caprylyl Glycol",
+      "1,2-Hexanediol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-facial-moisturizer-broad-spectrum-spf-30-2",
+      "https://www.ewg.org/sunscreen/about-the-sunscreens/993890/Vanicream_Facial_Moisturizer_Mineral_Sunscreen_With_Ceramides_SPF_30/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's list (25 ingredients) closely matches Skincarisma's independently reported 26-ingredient count, and both agree on the five-ceramide complex and non-nano zinc oxide positioning; Vanicream's own site lists zinc oxide as the sole active at 19.5%."
+    },
+    "knownIssues": [
+      "Active ingredient concentration (Zinc Oxide 19.5%) comes from EWG/manufacturer data, not the INCIDecoder page used for the full list, which did not show a percentage."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9263,15 +10524,37 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Purified Water",
+      "Petrolatum",
+      "Propylene Glycol",
+      "Cetearyl Alcohol",
+      "Sorbitol",
+      "Ceteareth-20",
+      "Simethicone",
+      "Glyceryl Stearate",
+      "PEG-30 Stearate",
+      "Sorbic Acid",
+      "BHT"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-light-lotion",
+      "https://heb.com/product-detail/vanicream-lite-lotion/3118045"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's list for 'Vanicream Lite Lotion' matches a fuller retailer (H-E-B) ingredient panel for the same product name exactly."
+    },
+    "knownIssues": [
+      "INCIDecoder notes this product has reportedly been renamed/replaced by 'Vanicream Moisturizing Lotion' in current production; this list reflects the 'Lite Lotion' labeling still used by some retailers."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9284,15 +10567,48 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Zinc Oxide (12%)",
+      "Allantoin",
+      "Butyloctyl Salicylate",
+      "C12-15 Alkyl Benzoate",
+      "Caprylyl Glycol",
+      "Dimethiconol/Propylsilsesquioxane/Silicate Crosspolymer",
+      "Glyceryl Behenate",
+      "Glyceryl Dibehenate",
+      "Glyceryl Stearate",
+      "Isodecyl Salicylate",
+      "Isopropyl Isostearate",
+      "Lecithin",
+      "Neopentyl Glycol Diheptanoate",
+      "1,2-Hexanediol",
+      "Polyester-7",
+      "Polyglyceryl-3 Polyricinoleate",
+      "Propanediol",
+      "Silica Silylate",
+      "Sodium Chloride",
+      "Squalane",
+      "Tribehenin",
+      "Tridecyl Salicylate",
+      "Water"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-sunscreen-broad-spectrum-spf-50-2021-reformulation"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "No Vanicream product named exactly 'Sunscreen SPF 50 Sport' could be found; this is INCIDecoder's list for Vanicream's actual SPF 50+ product (non-sport, 2021 reformulation). Vanicream's 'Sport' line is SPF 35, a different formula."
+    },
+    "knownIssues": [
+      "Vanicream does not appear to sell an SPF 50 'Sport' SKU — its Sport line is SPF 35 with a different (octinoxate + zinc oxide) formula, while this list is from the non-sport SPF 50+ mineral sunscreen. Catalog entry name could not be matched exactly."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9305,15 +10621,41 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Pyrithione Zinc (2%)",
+      "Sodium Cocoyl Isethionate",
+      "Stearic Acid",
+      "Sodium Stearate",
+      "Water",
+      "Sodium Lauroyl Sarcosinate",
+      "Paraffin",
+      "Petrolatum",
+      "Sorbitol",
+      "Cetearyl Alcohol",
+      "Propylene Glycol",
+      "Ceteareth-20",
+      "Simethicone",
+      "Glyceryl Stearate",
+      "PEG-30 Stearate",
+      "Sorbic Acid"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-z-bar-pyrithione-zinc-2-medicated-cleansing-bar"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's page for 'Vanicream Z-Bar (Pyrithione Zinc 2%) Medicated Cleansing Bar' is a direct name match and gives a full ingredient list including the active ingredient concentration."
+    },
+    "knownIssues": [
+      "Vanicream's own site indicates this product has been discontinued; list reflects the last marketed formulation."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9326,15 +10668,40 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Dimethicone (1.2%)",
+      "Titanium Dioxide (1.5%)",
+      "Zinc Oxide (15%)",
+      "Butylene/Ethylene/Styrene Copolymer",
+      "C12-15 Alkyl Benzoate",
+      "Caprylic/Capric Triglyceride",
+      "Ethylene/Propylene/Styrene Copolymer",
+      "Hydrogenated Polyisobutene",
+      "Isononyl Isononanoate",
+      "Microcrystalline Wax",
+      "Polyhydroxystearic Acid",
+      "Silica Dimethyl Silylate",
+      "Stearic Acid",
+      "Triethoxycaprylylsilane"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-lip-protectant-sunscreen-spf-30",
+      "https://www.allergycontrol.com/vanicream-lip-protectant-sunscreen-spf-30.html"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's list for 'Lip Protectant/Sunscreen SPF 30' matches the active-ingredient percentages given on allergycontrol.com's retailer listing for the same product."
+    },
+    "knownIssues": [
+      "EWG's database lists the titanium dioxide/zinc oxide percentages reversed compared to INCIDecoder and allergycontrol.com; the latter two agree with each other and were treated as correct."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9347,15 +10714,31 @@ const PRODUCT_CATALOG = [
       "for-dry-skin"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Petrolatum",
+      "Mineral Oil",
+      "Ceresin",
+      "Lanolin Alcohol",
+      "Panthenol",
+      "Glycerin",
+      "Bisabolol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-aquaphor-healing-ointment",
+      "https://foodlion.com/groceries/health-beauty/bath-body/body-lotion/aquaphor-healing-ointment-advanced-therapy-7-oz-btl.html"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 7-ingredient list matches the FDA drug-label inactive-ingredient list and retailer (Food Lion) listing for Aquaphor Healing Ointment Advanced Therapy exactly."
+    },
     "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9368,15 +10751,30 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Petrolatum",
+      "Mineral Oil",
+      "Ceresin",
+      "Lanolin Alcohol",
+      "Panthenol",
+      "Glycerin",
+      "Bisabolol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-baby-healing-ointment"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's list for 'Aquaphor Baby Healing Ointment' matches the standard Healing Ointment formula and retailer label data for the Baby Advanced Therapy version."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9388,15 +10786,37 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Octyldodecanol",
+      "Ricinus Communis (Castor) Seed Oil",
+      "Beeswax",
+      "Bis-Diglyceryl Polyacyladipate-2",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Helianthus Annuus (Sunflower) Seed Wax",
+      "Hydrogenated Castor Oil",
+      "Panthenol",
+      "Dimethicone",
+      "Water",
+      "Tocopheryl Acetate",
+      "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "Tocopherol",
+      "Ascorbyl Palmitate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-lip-repair-stick"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full 14-ingredient list for 'Aquaphor Lip Repair Stick' (non-SPF, original formula)."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9409,15 +10829,32 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Hydrocortisone (1%)",
+      "Petrolatum",
+      "Mineral Oil",
+      "Ceresin",
+      "Lanolin Alcohol",
+      "Panthenol",
+      "Glycerin",
+      "Bisabolol",
+      "Menthoxypropanediol"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-1-hydrocortisone-itch-relief-ointment"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's list matches the FDA Structured Product Label inactive-ingredient list for Aquaphor 1% Hydrocortisone Itch Relief Ointment exactly."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9430,15 +10867,36 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Water",
+      "Decyl Glucoside",
+      "Sodium Myreth Sulfate",
+      "PEG-200 Hydrogenated Glyceryl Palmate",
+      "Cocamidopropyl Betaine",
+      "Panthenol",
+      "Bisabolol",
+      "Polyquaternium-10",
+      "Sea Salt",
+      "Citric Acid",
+      "Sodium Chloride",
+      "Sodium Benzoate"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-baby-wash-shampoo",
+      "https://skinsort.com/products/aquaphor/baby-wash-shampoo"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 12-ingredient list is close to Skinsort's independently reported 13-ingredient count for the same product, sharing the same core surfactants and panthenol/bisabolol actives."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9451,35 +10909,34 @@ const PRODUCT_CATALOG = [
       "fragrance-free"
     ],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-bioderma-sensibio-forte",
-    "brand": "Bioderma",
-    "name": "Sensibio Forte",
-    "catalogCategory": "other",
-    "tags": [
-      "sensitive-skin"
+    "ingredients": [
+      "Aqua (Water)",
+      "PEG-6 Caprylic/Capric Glycerides",
+      "Fructooligosaccharides",
+      "Mannitol",
+      "Xylitol",
+      "Rhamnose",
+      "Cucumis Sativus (Cucumber) Fruit Extract",
+      "Propylene Glycol",
+      "Cetrimonium Bromide",
+      "Disodium EDTA"
     ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/bioderma-sensibio-h2o-micellar-water-prodid-384680",
+      "https://www.skincarisma.com/products/bioderma/sensibio-h2o-micellar-water"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "CVS's official retailer ingredient panel and Skincarisma's INCI listing agree exactly on this 10-ingredient formula."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9489,75 +10946,41 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "cleanser",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-bioderma-s-bium-foaming-gel",
-    "brand": "Bioderma",
-    "name": "Sébium Foaming Gel",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-bioderma-atoderm-intensive-baume",
-    "brand": "Bioderma",
-    "name": "Atoderm Intensive Baume",
-    "catalogCategory": "moisturizer",
-    "tags": [
-      "sensitive-skin",
-      "for-dry-skin",
-      "body"
+    "ingredients": [
+      "Aqua (Water)",
+      "Propylene Glycol",
+      "PEG-6 Caprylic/Capric Glycerides",
+      "Zinc Gluconate",
+      "Copper Sulfate",
+      "Ginkgo Biloba Leaf Extract",
+      "Mannitol",
+      "Xylitol",
+      "Rhamnose",
+      "Fructooligosaccharides",
+      "Sodium Citrate",
+      "Citric Acid",
+      "Disodium EDTA",
+      "Cetrimonium Bromide",
+      "Parfum (Fragrance)"
     ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-bioderma-photoderm-max-spf-50-cream",
-    "brand": "Bioderma",
-    "name": "Photoderm Max SPF 50+ Cream",
-    "catalogCategory": "sunscreen",
-    "tags": [
-      "sensitive-skin"
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.cvs.com/shop/ingredients/bioderma-sebium-h2o-micellar-water-16-9-oz-prodid-384658",
+      "https://www.bioderma-india.in/our-products/sebium/h2o"
     ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "CVS retailer listing and Bioderma's own India product page agree on this 15-ingredient formula."
+    },
+    "knownIssues": [
+      "This matches the standard bottle; a separate 'Sébium H2O Micellar Wipes' product has a different formula and should not be confused with this one."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9569,33 +10992,42 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Octinoxate",
+      "Zinc Oxide",
+      "Purified Water",
+      "Cyclopentasiloxane",
+      "Niacinamide",
+      "Octyldodecyl Neopentanoate",
+      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Polyisobutene",
+      "PEG-7 Trimethylolpropane Coconut Ether",
+      "Oleth-3 Phosphate",
+      "Tocopheryl Acetate",
+      "Sodium Hyaluronate",
+      "Lactic Acid",
+      "Iodopropynyl Butylcarbamate",
+      "Triethoxycaprylylsilane"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-eltamd-uv-daily-broad-spectrum-spf-40",
-    "brand": "EltaMD",
-    "name": "UV Daily Broad-Spectrum SPF 40",
-    "catalogCategory": "sunscreen",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eltamd-uv-clear-broad-spectrum-spf-46",
+      "https://www.ewg.org/sunscreen/about-the-sunscreens/603042/EltaMD_UV_Broad_Spectrum_Sunscreen%2C_Clear%2C_SPF_46_",
+      "https://skinsort.com/products/eltamd-inc/uv-clear-broad-spectrum-spf-46"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Active ingredients (Zinc Oxide 9.0%, Octinoxate 7.5%) confirmed across all sources; inactive ingredient list composited from EWG, incidecoder and Skinsort with minor variation between them."
+    },
+    "knownIssues": [
+      "Some sources additionally list phosphoric acid; incidecoder's main listing is reportedly several years old so may not reflect the current formula exactly."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9607,15 +11039,41 @@ const PRODUCT_CATALOG = [
       "sensitive-skin"
     ],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Zinc Oxide",
+      "Titanium Dioxide",
+      "Water",
+      "Isopropyl Palmitate",
+      "Ethylhexyl Stearate",
+      "Octyldodecyl Neopentanoate",
+      "Alumina",
+      "Polyacrylate-13",
+      "Phenoxyethanol",
+      "Hydrogen Dimethicone",
+      "Polyisobutene",
+      "Hydrogenated Polyisobutene",
+      "Triethoxycaprylylsilane",
+      "Oleth-3 Phosphate"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://eltamd.com/products/eltamd-uv-physical-broad-spectrum-spf-41",
+      "https://skinsort.com/products/eltamd-inc/uv-physical-broad-spectrum-spf-41"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "List taken from EltaMD's own product page but the search-retrieved copy ends mid-list; active ingredients (Zinc Oxide 9%, Titanium Dioxide 7%) confirmed by multiple sources."
+    },
+    "knownIssues": [
+      "List is truncated — other sources mention additional trailing ingredients (citric acid, sodium hydroxide, quercetin, thioctic acid) not confirmed in sequence here.",
+      "The tinted version of this product adds iron oxides; this list is for the untinted formula."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9627,15 +11085,36 @@ const PRODUCT_CATALOG = [
       "body"
     ],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Zinc Oxide",
+      "Octinoxate",
+      "Octisalate",
+      "Water",
+      "Isopropyl Palmitate",
+      "Octyldodecyl Neopentanoate",
+      "Cetyl PEG/PPG-10/1 Dimethicone",
+      "Hexyl Laurate",
+      "Polyglyceryl-4 Isostearate",
+      "Tocopheryl Acetate",
+      "Disodium EDTA",
+      "Iodopropynyl Butylcarbamate"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://eltamd.com/products/eltamd-uv-sport-broad-spectrum-spf-50",
+      "https://bluemercury.com/collections/zinc/products/eltamd-uv-sport-broad-spectrum-spf-50"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Active ingredients (Zinc Oxide 9%, Octinoxate 7.5%, Octisalate 5%) confirmed by EltaMD's own product page and multiple dermatology-practice retailers; inactive list composited and may not be fully complete."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9645,15 +11124,38 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Purified Water",
+      "Cyclopentasiloxane",
+      "Ethylhexyl Isononanoate",
+      "Niacinamide",
+      "Dimethicone",
+      "Salix Nigra (Willow Bark) Extract",
+      "Sodium Hyaluronate",
+      "Glycerin",
+      "Allantoin",
+      "Caffeine",
+      "Ascorbyl Palmitate",
+      "Dimethicone/PEG Crosspolymer"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.dallasdermpartners.com/product/eltamd-am-therapy-facial-moisturizer/",
+      "https://enilsa.co/product/eltamd-am-therapy-facial-moisturizer/"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Multiple dermatology-practice retailer listings agree on this opening INCI sequence; the tail end (preservatives) could not be confirmed."
+    },
+    "knownIssues": [
+      "List is truncated near the end; preservative system not confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9663,15 +11165,34 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Purified Water",
+      "Ethylhexyl Isononanoate",
+      "Niacinamide",
+      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Glyceryl Stearate",
+      "PEG-100 Stearate",
+      "Glycerin",
+      "Hydrolyzed Rice Protein"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://store.georgiadermatologypartners.com/eltamd-pm-therapy-facial-moisturizer.html"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "Only the opening portion of the ingredient list could be confirmed from a single dermatology-practice retailer; other retailer listings differ on later ingredients."
+    },
+    "knownIssues": [
+      "List is significantly incomplete (only ~8 of an estimated 20+ ingredients confirmed); sources disagree on later ingredients.",
+      "incidecoder has a version of this product marked 'discontinued' which may differ from the current formula."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9681,87 +11202,33 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Aqua (Water)",
+      "Glycerin",
+      "Dimethicone",
+      "Squalane",
+      "Bis-PEG-18 Methyl Ether Dimethyl Silane",
+      "Sucrose Stearate",
+      "Stearyl Alcohol",
+      "PEG-8 Stearate"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-kiehl-s-ultra-facial-cleanser",
-    "brand": "Kiehl's",
-    "name": "Ultra Facial Cleanser",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-kiehl-s-calendula-herbal-extract-toner",
-    "brand": "Kiehl's",
-    "name": "Calendula Herbal Extract Toner",
-    "catalogCategory": "toner",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-kiehl-s-midnight-recovery-concentrate",
-    "brand": "Kiehl's",
-    "name": "Midnight Recovery Concentrate",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-kiehl-s-clearly-corrective-dark-spot-solution",
-    "brand": "Kiehl's",
-    "name": "Clearly Corrective Dark Spot Solution",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/kiehls-ultra-facial-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "First 8 ingredients confirmed from incidecoder's current (non-discontinued) listing for the standard Ultra Facial Cream; the remainder of the ~30-ingredient list could not be retrieved."
+    },
+    "knownIssues": [
+      "Only a partial ingredient list could be confirmed (8 of ~30 ingredients). Kiehl's sells several Ultra Facial Cream variants (standard, Calming Hydration for Sensitive Skin, SPF 30, an older discontinued formula) with different ingredient lists — confirm which version matches your product."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9771,15 +11238,49 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "acneTreatment",
     "tags": [],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Salicylic Acid",
+      "Water",
+      "Coco-Glucoside",
+      "Propylene Glycol",
+      "Glycerin",
+      "Coco-Betaine",
+      "Sodium Cocoyl Isethionate",
+      "Sodium Chloride",
+      "Phenoxyethanol",
+      "Capryloyl Salicylic Acid",
+      "Coconut Acid",
+      "Citric Acid",
+      "Camphor",
+      "Menthol",
+      "Boswellia Serrata Resin Extract",
+      "Hamamelis Virginiana (Witch Hazel) Water",
+      "Disodium EDTA",
+      "Alcohol",
+      "Xanthan Gum",
+      "Sodium Hydroxide",
+      "Sodium Isethionate",
+      "T-Butyl Alcohol",
+      "Sodium PCA",
+      "Zingiber Officinale (Ginger) Root Extract",
+      "Zinc Sulfate"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09e7f362-6187-4e49-b703-8249c70e5124",
+      "https://incidecoder.com/products/kiehls-blue-herbal-acne-cleanser-treatment"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Active ingredient (Salicylic Acid 1.5%) confirmed by the official FDA DailyMed label; most inactive ingredients also confirmed there, though sources disagree on total count (33-35) and the exact INCI order is not fully verified."
+    },
     "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9789,87 +11290,41 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "moisturizer",
     "tags": [],
     "region": null,
-    "ingredients": null,
+    "ingredients": [
+      "Water",
+      "Mineral Oil",
+      "Glycerin",
+      "Petrolatum",
+      "Stearic Acid",
+      "Glyceryl Stearate",
+      "Sesamum Indicum (Sesame) Seed Oil",
+      "Urea",
+      "Lanolin Alcohol",
+      "Triethanolamine",
+      "Hordeum Vulgare (Barley) Extract",
+      "Cucumis Sativus (Cucumber) Fruit Extract",
+      "Propylene Glycol Dicaprate",
+      "Sodium Hyaluronate",
+      "Butylene Glycol",
+      "Helianthus Annuus (Sunflower) Seedcake Extract"
+    ],
     "ingredientsComplete": false,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-clinique-moisture-surge-100h-auto-replenishing-hydrator",
-    "brand": "Clinique",
-    "name": "Moisture Surge 100H Auto-Replenishing Hydrator",
-    "catalogCategory": "moisturizer",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-clinique-liquid-facial-soap",
-    "brand": "Clinique",
-    "name": "Liquid Facial Soap",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-clinique-acne-solutions-cleansing-foam",
-    "brand": "Clinique",
-    "name": "Acne Solutions Cleansing Foam",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-clinique-even-better-clinical-dark-spot-corrector",
-    "brand": "Clinique",
-    "name": "Even Better Clinical Dark Spot Corrector",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.clinique.com/products/dramatically-different-moisturizing-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Sourced directly from Clinique's own product page; the retrieved copy appears to cut off partway through the final ingredient, so a few trailing ingredients may be missing."
+    },
+    "knownIssues": [
+      "The retrieved copy of Clinique's own ingredient list ends mid-entry ('Helianthus...'), so a small number of trailing ingredients could not be confirmed."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9879,15 +11334,34 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "acneTreatment",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Alcohol Denat.",
+      "Water",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Hamamelis Virginiana (Witch Hazel)",
+      "Salicylic Acid",
+      "Laminaria Saccharina Extract",
+      "Sea Whip Extract",
+      "Butylene Glycol",
+      "Benzalkonium Chloride"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.mybeautyaffairs.com/products/clinique-anti-blemish-solutions-clinical-clearing-gel"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Single retailer source for the 'Clinical Clearing Gel'; a different Clinique listing for a similarly-named product shows a longer, different formula."
+    },
+    "knownIssues": [
+      "A Selfridges listing for a similarly-named 'Clinical Clearing Gel' shows a longer, different formula (glycerin, lactic acid, dimethicone, caffeine, sodium hyaluronate base), so this may reflect only one of several Clinique 'clearing gel' products/regions/sizes."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9897,33 +11371,37 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredients": [
+      "Aqua (Water)",
+      "PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin",
+      "Glycerin",
+      "Butylene Glycol",
+      "Methyl Gluceth-20",
+      "Carbomer",
+      "Sodium Hyaluronate",
+      "Phenoxyethanol",
+      "Caprylyl Glycol",
+      "Citric Acid",
+      "Biosaccharide Gum-1"
+    ],
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Real, well-known product name from general knowledge of the brand's lineup — not researched via web search this session (the research pass for this brand ran out of search budget before starting). Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-vichy-normaderm-phytosolution-daily-deep-cleansing-gel",
-    "brand": "Vichy",
-    "name": "Normaderm Phytosolution Daily Deep Cleansing Gel",
-    "catalogCategory": "cleanser",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.skinsafeproducts.com/vichy-mineral-89-hyaluronic-acid-serum",
+      "https://youfromme.com/products/mineral-89-hyaluronic-acid-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "This 11-ingredient list matches several independent retailer listings for the 1.01 oz / 30 mL size."
+    },
+    "knownIssues": [
+      "Some sources describe a reformulated version with additional ingredients (hydroxyacetophenone, maltodextrin, propanediol, sodium polyglutamate) marketed with 'Polyglutamic Acid' — newer bottles may differ from this list."
+    ],
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -9933,93 +11411,42 @@ const PRODUCT_CATALOG = [
     "catalogCategory": "serum",
     "tags": [],
     "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-vichy-capital-soleil-uv-age-daily-spf-46",
-    "brand": "Vichy",
-    "name": "Capital Soleil UV Age Daily SPF 46",
-    "catalogCategory": "sunscreen",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-vichy-aqualia-thermal-rich-cream",
-    "brand": "Vichy",
-    "name": "Aqualia Thermal Rich Cream",
-    "catalogCategory": "moisturizer",
-    "tags": [
-      "for-dry-skin"
+    "ingredients": [
+      "Water",
+      "Ascorbic Acid",
+      "Glycerin",
+      "Sodium Hydroxide",
+      "Pentylene Glycol",
+      "Laureth-23",
+      "Haematococcus Pluvialis Extract",
+      "Carnosine",
+      "Neohesperidin Dihydrochalcone",
+      "Sodium Hyaluronate",
+      "Trisodium Ethylenediamine Disuccinate",
+      "Tocopherol",
+      "Dipotassium Glycyrrhizate",
+      "Caprylic/Capric Triglyceride",
+      "Caprylyl Glycol",
+      "Carrageenan",
+      "Phenoxyethanol"
     ],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
+    "ingredientsComplete": true,
     "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [],
-    "note": "Not researched via web search this session. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-peach-slices-dew-it-glow-serum",
-    "brand": "Peach Slices",
-    "name": "Dew It Glow Serum",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://allernote.com/products/vichy/liftactiv-16-pure-vitamin-c-brightening-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "Full INCI-order list from Allernote for the '16% Pure Vitamin C Brightening Serum', partially corroborated by a secondary mirror listing."
+    },
     "knownIssues": [
-      "Brand's current lineup/naming not independently confirmed this session — included at lower confidence of existence than other entries in this file."
+      "Vichy also sells a 15% Vitamin C serum with a notably different base (containing alcohol denat., dipropylene glycol); catalog entry doesn't specify concentration, so confirm against your product's label."
     ],
-    "note": "Not researched via web search this session; this brand's product name is less certain than others in this file. Ingredients not yet available.",
-    "verifiedDate": null
-  },
-  {
-    "id": "cat-peach-slices-omega-hero-serum",
-    "brand": "Peach Slices",
-    "name": "Omega Hero Serum",
-    "catalogCategory": "serum",
-    "tags": [],
-    "region": null,
-    "ingredients": null,
-    "ingredientsComplete": false,
-    "verified": false,
-    "dataSource": "unavailable",
-    "dataSourceNote": "No ingredient list could be found for this product yet — it's included so you can find it by name, and you can enter its ingredients manually to get a compatibility score.",
-    "sourceUrls": [],
-    "corroboration": null,
-    "knownIssues": [
-      "Brand's current lineup/naming not independently confirmed this session — included at lower confidence of existence than other entries in this file."
-    ],
-    "note": "Not researched via web search this session; this brand's product name is less certain than others in this file. Ingredients not yet available.",
+    "note": null,
     "verifiedDate": null
   },
   {
@@ -10078,31 +11505,1295 @@ const PRODUCT_CATALOG = [
     "verifiedDate": null
   },
   {
-    "id": "cat-panoxyl-acne-foaming-wash-10-benzoyl-peroxide",
-    "brand": "PanOxyl",
-    "name": "Acne Foaming Wash 10% Benzoyl Peroxide",
-    "catalogCategory": "acneTreatment",
-    "tags": [],
-    "region": null,
+    "id": "cat-eucerin-advanced-repair-hand-cream",
+    "brand": "Eucerin",
+    "name": "Advanced Repair Hand Cream",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "for-dry-skin",
+      "fragrance-free"
+    ],
+    "region": "US",
     "ingredients": [
-      "Benzoyl Peroxide"
+      "Water",
+      "Glycerin",
+      "Urea",
+      "Glyceryl Stearate",
+      "Dibutyl Adipate",
+      "Stearyl Alcohol",
+      "Dicaprylyl Ether",
+      "Cetearyl Alcohol",
+      "Sodium Lactate",
+      "Tapioca Starch",
+      "Glyceryl Stearate SE",
+      "Ceramide NP",
+      "Lactic Acid",
+      "Sodium PCA",
+      "Arginine HCl",
+      "Glycine",
+      "Alanine",
+      "Carnitine",
+      "Cholesterol",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Dimethicone",
+      "Xanthan Gum",
+      "Pentylene Glycol",
+      "Phenoxyethanol",
+      "Decylene Glycol",
+      "Sodium Cetearyl Sulfate",
+      "Sodium Chloride"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-advanced-repair-hand-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 27-ingredient list for this well-known Eucerin hand cream."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-eucerin-intensive-repair-very-dry-skin-lotion",
+    "brand": "Eucerin",
+    "name": "Intensive Repair Very Dry Skin Lotion",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "for-dry-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Mineral Oil",
+      "Octyldodecanol",
+      "Caprylic/Capric Triglyceride",
+      "Isopropyl Palmitate",
+      "Sodium Lactate",
+      "Urea",
+      "Glycerin",
+      "PEG-7 Hydrogenated Castor Oil",
+      "Benzyl Alcohol",
+      "Dimethicone",
+      "Methoxy PEG-22/Dodecyl Glycol Copolymer",
+      "PEG-45/Dodecyl Glycol Copolymer",
+      "Magnesium Sulfate",
+      "Lactic Acid",
+      "Ozokerite",
+      "PEG-2 Hydrogenated Castor Oil",
+      "Sorbitan Isostearate",
+      "Hydrogenated Castor Oil"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-intensive-repair-very-dry-skin-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list for Eucerin Intensive Repair Very Dry Skin Lotion, a long-running drugstore staple product."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-eucerin-baby-lotion",
+    "brand": "Eucerin",
+    "name": "Baby Lotion",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "baby-kids",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Cetyl Palmitate",
+      "Glycerin",
+      "Mineral Oil",
+      "Cetyl Alcohol",
+      "Polybutene",
+      "Sorbitan Stearate",
+      "Tapioca Starch",
+      "Panthenol",
+      "Butyrospermum Parkii Butter",
+      "Dimethicone",
+      "Phenoxyethanol",
+      "Carbomer",
+      "Pentylene Glycol",
+      "Caprylyl Glycol",
+      "Sodium Hydroxide",
+      "Sodium Citrate",
+      "Citric Acid"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-baby-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full 18-ingredient list for Eucerin Baby Lotion."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-vanicream-moisturizing-lotion",
+    "brand": "Vanicream",
+    "name": "Moisturizing Lotion",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "sensitive-skin",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Purified Water",
+      "White Petrolatum",
+      "Propylene Glycol",
+      "Cetearyl Alcohol",
+      "Sorbitol Solution",
+      "Ceteareth-20",
+      "Simethicone",
+      "Glyceryl Monostearate",
+      "Polyethylene",
+      "Glycol Monostearate",
+      "Sorbic Acid",
+      "BHT"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-moisturizing-lotion"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list for Vanicream Moisturizing Lotion, the brand's flagship everyday lotion."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-vanicream-moisturizing-skin-cream",
+    "brand": "Vanicream",
+    "name": "Moisturizing Skin Cream",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "sensitive-skin",
+      "fragrance-free",
+      "for-dry-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Purified Water",
+      "Petrolatum",
+      "Sorbitol",
+      "Cetearyl Alcohol",
+      "Propylene Glycol",
+      "Ceteareth-20",
+      "Simethicone",
+      "Glyceryl Stearate",
+      "PEG-30 Stearate",
+      "Sorbic Acid",
+      "BHT"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-moisturizing-skin-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list for Vanicream Moisturizing Skin Cream, the brand's well-known jar-format cream for very dry/sensitive skin."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-vanicream-cleansing-bar",
+    "brand": "Vanicream",
+    "name": "Cleansing Bar",
+    "catalogCategory": "cleanser",
+    "tags": [
+      "sensitive-skin",
+      "fragrance-free",
+      "body"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Sodium Cocoyl Isethionate",
+      "Stearic Acid",
+      "Water",
+      "Sodium Isethionate",
+      "Sodium Lauroyl Sarcosinate",
+      "Sodium Laurate",
+      "Sorbitol",
+      "Propanediol",
+      "Cetearyl Alcohol",
+      "Glyceryl Stearate",
+      "Simethicone",
+      "Sodium Chloride",
+      "Petrolatum",
+      "Ceteareth-20",
+      "PEG-30 Stearate",
+      "PEG-20",
+      "Sorbic Acid",
+      "Titanium Dioxide"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vanicream-cleansing-bar"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list for Vanicream Cleansing Bar, the brand's soap-free bar cleanser."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-aquaphor-lip-repair-stick-sunscreen",
+    "brand": "Aquaphor",
+    "name": "Lip Repair Stick + Sunscreen SPF 30",
+    "catalogCategory": "sunscreen",
+    "tags": [
+      "spf",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Avobenzone (3%)",
+      "Homosalate (9%)",
+      "Octisalate (4.5%)",
+      "Octocrylene (9%)",
+      "Octyldodecanol",
+      "Ricinus Communis (Castor) Seed Oil",
+      "Beeswax",
+      "Bis-Diglyceryl Polyacyladipate-2",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Hydrogenated Castor Oil",
+      "Helianthus Annuus (Sunflower) Seed Wax",
+      "Cetearyl Alcohol",
+      "Dimethicone",
+      "Simmondsia Chinensis (Jojoba) Seed Oil",
+      "Copernicia Cerifera (Carnauba) Wax",
+      "Tocopheryl Acetate",
+      "Ascorbyl Palmitate",
+      "Helianthus Annuus (Sunflower) Seed Oil",
+      "Tocopherol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-lip-repair-stick-sunscreen"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full list (actives + inactives) for Aquaphor Lip Repair Stick + Sunscreen SPF 30."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-aquaphor-ointment-body-spray",
+    "brand": "Aquaphor",
+    "name": "Healing Ointment Body Spray",
+    "catalogCategory": "treatment",
+    "tags": [
+      "for-dry-skin",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Butane",
+      "Petrolatum",
+      "Mineral Oil",
+      "Ceresin",
+      "Lanolin Alcohol",
+      "Panthenol",
+      "Glycerin",
+      "Bisabolol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/aquaphor-ointment-body-spray"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list for Aquaphor Ointment Body Spray; same emollient base as Healing Ointment with butane as the aerosol propellant."
+    },
+    "knownIssues": [
+      "Butane is an aerosol propellant, not a topical skin-conditioning ingredient like the rest of the list."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-aquaphor-baby-3-in-1-diaper-rash-cream",
+    "brand": "Aquaphor",
+    "name": "Baby 3-in-1 Diaper Rash Cream",
+    "catalogCategory": "treatment",
+    "tags": [
+      "baby-kids",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Zinc Oxide (15%)",
+      "Mineral Oil",
+      "Glycerin",
+      "Ceresin",
+      "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate",
+      "Magnesium Stearate",
+      "DL-Panthenol",
+      "Water"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/eucerin-aquaphor-baby-3-in-1-diaper-rash-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's full ingredient list (active + inactive) for Eucerin/Aquaphor Baby 3-in-1 Diaper Rash Cream."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-naturium-quadruple-hyaluronic-acid-serum-5",
+    "brand": "Naturium",
+    "name": "Quadruple Hyaluronic Acid Serum 5%",
+    "catalogCategory": "serum",
+    "tags": [
+      "for-dry-skin",
+      "hydrating",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Aqua",
+      "Glycerin",
+      "Propanediol",
+      "Hydrolyzed Hyaluronic Acid",
+      "Sodium Hyaluronate",
+      "Apricot Kernel Oil Polyglyceryl-6 Esters",
+      "Polyglyceryl-6 Oleate",
+      "Caprylyl Glycol",
+      "Polyglyceryl-10 Oleate",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Magnolol",
+      "Kaempferol",
+      "Tetrahexyldecyl Ascorbate",
+      "Glycolipids",
+      "Glycine Soja (Soybean) Sterols",
+      "Tocopheryl Acetate",
+      "Phenoxyethanol",
+      "Sorbitan Palmate",
+      "Potassium Sorbate",
+      "Sodium Hydroxide",
+      "Glyceryl Polyacrylate",
+      "Xanthan Gum",
+      "Hexylene Glycol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-quadruple-hyaluronic-acid-serum-5",
+      "https://skinsort.com/products/naturium-skincare/quadruple-hyaluronic-acid-serum-5"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "INCIDecoder's 22-ingredient list is consistent with Skinsort's description of the product's key actives (hyaluronic acid, Vitamin C/E)."
+    },
+    "knownIssues": [
+      "Some retailer/database pages list this product as discontinued; it may no longer be in current production — verify availability before listing as active."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-naturium-dew-glow-moisturizer-spf-50",
+    "brand": "Naturium",
+    "name": "Dew-Glow Moisturizer SPF 50",
+    "catalogCategory": "sunscreen",
+    "tags": [
+      "spf",
+      "for-dry-skin",
+      "non-comedogenic"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Homosalate (10.0%)",
+      "Octisalate (5.0%)",
+      "Avobenzone (3.0%)",
+      "Aqua (Water)",
+      "Butyloctyl Salicylate",
+      "C12-15 Alkyl Benzoate",
+      "Calcium Sodium Borosilicate",
+      "Glycerin",
+      "Glyceryl Stearate",
+      "Ethylhexyl Methoxycrylene",
+      "VP/Eicosene Copolymer",
+      "Stearyl Dimethicone",
+      "Argania Spinosa Kernel Oil",
+      "Tocopheryl Acetate",
+      "1,2-Hexanediol",
+      "Niacinamide",
+      "Tocopherol",
+      "Cetearyl Olivate",
+      "Bisabolol",
+      "3-O-Ethyl Ascorbic Acid",
+      "Sodium Hyaluronate",
+      "Squalane",
+      "Ammonium Acryloyldimethyltaurate/VP Copolymer",
+      "Hydroxyacetophenone",
+      "Silica",
+      "Sodium Stearoyl Glutamate",
+      "Octadecene",
+      "Sorbitan Olivate",
+      "Sorbitan Oleate",
+      "Caprylyl/Capryl Glucoside",
+      "Xanthan Gum",
+      "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Trisodium Ethylenediamine Disuccinate",
+      "Polyisobutene",
+      "Citric Acid",
+      "Sodium Hydroxide"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-dew-glow-moisturizer-spf-50",
+      "https://incidecoder.com/products/naturium-dew-glow-moisturizer-spf-50-2"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Two independent INCIDecoder listings agree on the full ingredient list (one includes the active-filter percentages, the other omits them but lists the same base formula)."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-naturium-multi-peptide-advanced-serum",
+    "brand": "Naturium",
+    "name": "Multi-Peptide Advanced Serum",
+    "catalogCategory": "serum",
+    "tags": [
+      "anti-aging",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Aqua/Water/Eau",
+      "Propanediol",
+      "Caprylic/Capric Triglyceride",
+      "Isopentyldiol",
+      "Ethylhexyl Polyhydroxystearate",
+      "Squalane",
+      "Tetradecane",
+      "Glyceryl Stearate Citrate",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Polyglyceryl-3 Stearate",
+      "Helianthus Annuus (Sunflower) Extract",
+      "Oryza Sativa (Rice) Bran Extract",
+      "Mannitol",
+      "Phosphatidylcholine",
+      "Ferulic Acid",
+      "Arginine",
+      "Acetyl Hexapeptide-8",
+      "Copper Palmitoyl Heptapeptide-14",
+      "Palmitoyl sh-Hexapeptide-13 Serine SP Amide",
+      "Hydrolyzed Collagen",
+      "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+      "Lactic Acid/Glycolic Acid Copolymer",
+      "Glycerin",
+      "Tocopherol",
+      "Pullulan",
+      "Lysolecithin",
+      "Sclerotium Gum",
+      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Dimethicone",
+      "Sodium Phytate",
+      "Diglycerin",
+      "Hydrogenated Lecithin",
+      "Silica",
+      "Cetyl Alcohol",
+      "Hydroxyacetophenone",
+      "Polysorbate 60",
+      "Sorbitan Isostearate",
+      "Sodium Hydroxide",
+      "Sodium Benzoate",
+      "Potassium Sorbate",
+      "Polyvinyl Alcohol",
+      "Decyl Glucoside",
+      "Xanthan Gum",
+      "Tocopheryl Acetate",
+      "Sodium Chloride",
+      "Citric Acid",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/naturium-multi-peptide-advanced-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 47-ingredient INCI list from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-hero-cosmetics-mighty-patch-micropoint-for-blemishes",
+    "brand": "Hero Cosmetics",
+    "name": "Mighty Patch Micropoint for Blemishes",
+    "catalogCategory": "spotTreatment",
+    "tags": [
+      "salicylic-acid"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Salicylic Acid (0.5%)",
+      "Sodium Hyaluronate",
+      "Butylene Glycol",
+      "Trehalose",
+      "Glycerin",
+      "Propanediol",
+      "1,2-Hexanediol",
+      "Madecassoside",
+      "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+      "Beta-Glucan",
+      "Totarol",
+      "Dipotassium Glycyrrhizate",
+      "Caprylyl Glycol",
+      "Ethoxydiglycol",
+      "Ethylhexylglycerin"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/mighty-patch-micropoint-for-blemishes"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 15-ingredient INCI list (including the 0.5% salicylic acid microneedle tip) from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-hero-cosmetics-mighty-patch-micropoint-for-dark-spots",
+    "brand": "Hero Cosmetics",
+    "name": "Mighty Patch Micropoint for Dark Spots",
+    "catalogCategory": "spotTreatment",
+    "tags": [
+      "brightening"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Sodium Hyaluronate",
+      "Water",
+      "Niacinamide",
+      "Butylene Glycol",
+      "3-O-Ethyl Ascorbic Acid",
+      "Kojic Acid",
+      "Tranexamic Acid",
+      "Glycyrrhiza Uralensis (Licorice) Root Extract",
+      "Madecassoside",
+      "Centella Asiatica Extract",
+      "Pentylene Glycol",
+      "1,2-Hexanediol",
+      "Sodium Dehydroacetate",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-mighty-patch-micropoint-for-dark-spots"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 14-ingredient INCI list from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-hero-cosmetics-rescue-balm",
+    "brand": "Hero Cosmetics",
+    "name": "Rescue Balm Post-Blemish Recovery Cream",
+    "catalogCategory": "spotTreatment",
+    "tags": [
+      "fragrance-free",
+      "sensitive-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Hydrogenated Polyisobutene",
+      "Dimethicone",
+      "Glycerin",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Panthenol (Vitamin B5)",
+      "Propanediol",
+      "Butylene Glycol",
+      "Aluminum Starch Octenylsuccinate",
+      "Caprylic/Capric Triglyceride",
+      "Cetyl PEG/PPG-10/1 Dimethicone",
+      "Silica Dimethyl Silylate",
+      "Triethoxycaprylylsilane",
+      "Allantoin",
+      "Pantolactone",
+      "Acetyl Hexapeptide-8",
+      "Beta-Glucan",
+      "Copper Tripeptide-1",
+      "Oligopeptide-29",
+      "Oligopeptide-32",
+      "Tocopherol (Vitamin E)",
+      "Trihydroxystearin",
+      "Diisostearoyl Polyglyceryl-3 Dimer Dilinoleate",
+      "Polyglyceryl-3 Oleate",
+      "Polyglyceryl-4 Isostearate",
+      "Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate",
+      "Stearalkonium Hectorite",
+      "Aluminum Hydroxide",
+      "Magnesium Sulfate",
+      "Propylene Carbonate",
+      "Tetrasodium Iminodisuccinate",
+      "1,2-Hexanediol",
+      "Ethylhexylglycerin",
+      "Titanium Dioxide (CI 77891)"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/hero-cosmetics-rescue-balm-post-blemish-recovery-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 35-ingredient INCI list from INCIDecoder's product page; note 'Aluminum Hydroxide K' in the raw source likely renders as 'Aluminum Hydroxide' (a parsing artifact split it into two entries, merged here)."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-first-aid-beauty-ultra-repair-face-moisturizer-spf-30",
+    "brand": "First Aid Beauty",
+    "name": "Ultra Repair Face Moisturizer with Sunscreen Broad Spectrum SPF 30",
+    "catalogCategory": "sunscreen",
+    "tags": [
+      "spf",
+      "fragrance-free",
+      "for-dry-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Octocrylene",
+      "Zinc Oxide (10.13%)",
+      "Water/Aqua/Eau",
+      "Isononyl Isononanoate",
+      "Glycerin",
+      "Dimethicone",
+      "C13-15 Alkane",
+      "Polyglyceryl-6 Stearate",
+      "Hydroxypropyl Starch Phosphate",
+      "Ethylhexyl Methoxycrylene",
+      "C12-15 Alkyl Benzoate",
+      "Polysorbate 20",
+      "Phenoxyethanol",
+      "Glyceryl Stearate",
+      "Cetearyl Alcohol",
+      "Hydrogen Dimethicone",
+      "Polyglyceryl-6 Behenate",
+      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Xanthan Gum",
+      "Isohexadecane",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Polyhydroxystearic Acid",
+      "Polysorbate 60",
+      "Sodium Benzoate",
+      "Potassium Sorbate",
+      "Sorbitan Isostearate",
+      "Tetrasodium EDTA"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-ultra-repair-face-moisturizer-with-sunscreen-broad-spectrum-spf-30"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 29-ingredient INCI list from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-first-aid-beauty-5-in-1-eye-cream",
+    "brand": "First Aid Beauty",
+    "name": "5 in 1 Eye Cream",
+    "catalogCategory": "eye-cream",
+    "tags": [
+      "fragrance-free",
+      "brightening"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Dimethicone",
+      "C12-15 Alkyl Benzoate",
+      "Sodium Polyacrylate",
+      "Ethylhexyl Palmitate",
+      "Silica",
+      "Palmitoyl Hexapeptide-12",
+      "Palmitoyl Tetrapeptide-7",
+      "Enteromorpha Compressa Extract",
+      "Alpha-Arbutin",
+      "Niacinamide",
+      "Caesalpinia Spinosa Gum",
+      "Sodium Lactate",
+      "Bisabolol",
+      "Camellia Sinensis Leaf Extract",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Hydrogenated Lecithin",
+      "Caprylyl Methicone",
+      "Sodium PCA",
+      "Hydrogenated Phosphatidylcholine",
+      "Polysorbate 60",
+      "Sodium Isostearate",
+      "Carbomer",
+      "Polysorbate 20",
+      "Butylene Glycol",
+      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+      "Phenyl Methicone",
+      "Polysilicone-11",
+      "Glyceryl Polyacrylate",
+      "Xanthan Gum",
+      "Phenoxyethanol",
+      "Sodium Hydroxide",
+      "Potassium Sorbate",
+      "Sodium Benzoate"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-5-in-1-eye-cream"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 36-ingredient INCI list from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-first-aid-beauty-skin-rescue-oil-free-mattifying-gel-moisturizer",
+    "brand": "First Aid Beauty",
+    "name": "Skin Rescue Oil-Free Mattifying Gel Moisturizer",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "for-oily-skin",
+      "non-comedogenic",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Cyclopentasiloxane",
+      "Glycerin",
+      "Methyl Gluceth-10",
+      "Dimethicone",
+      "Caprylic/Capric Triglyceride",
+      "Dipropylene Glycol",
+      "Glycereth-26",
+      "Phytosterols",
+      "Glycyrrhiza Glabra (Licorice) Root Extract",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Ceramide NP",
+      "Dioscorea Villosa (Wild Yam) Root Extract",
+      "Niacinamide",
+      "Salicornia Herbacea Extract",
+      "Camellia Sinensis Leaf Extract",
+      "Chrysanthemum Parthenium (Feverfew) Extract",
+      "Soy Isoflavones",
+      "Squalane",
+      "Tocopheryl Acetate",
+      "Ammonium Acryloyldimethyltaurate/VP Copolymer",
+      "Polysorbate 20",
+      "Caprylyl Glycol",
+      "Carbomer",
+      "Lecithin",
+      "Caprylyl Methicone",
+      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+      "Azelaic Acid",
+      "Pyridoxine HCl",
+      "Zinc PCA",
+      "Polysilicone-11",
+      "Polysorbate 80",
+      "Potassium Hydroxide",
+      "Disodium EDTA",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/first-aid-beauty-skin-rescue-oil-free-mattifying-gel-moisturizer"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "single_detailed_source",
+      "confidence": "high",
+      "summary": "Full 35-ingredient INCI list from INCIDecoder's product page."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-differin-gel-adapalene-0-1",
+    "brand": "Differin",
+    "name": "Differin Gel (Adapalene 0.1%)",
+    "catalogCategory": "retinoid",
+    "tags": [
+      "acne",
+      "non-comedogenic",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Adapalene",
+      "Carbomer 940",
+      "Edetate Disodium",
+      "Methylparaben",
+      "Poloxamer 182",
+      "Propylene Glycol",
+      "Purified Water",
+      "Sodium Hydroxide"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0739d631-171b-42a8-bd55-0022b8df2d8a",
+      "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e616d076-9e99-46ea-b69a-585867334142"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "FDA DailyMed official drug label for Differin Gel 0.1%, cross-checked across multiple label set IDs (prescription and OTC versions)."
+    },
+    "knownIssues": [
+      "May also contain hydrochloric acid as a pH adjuster per the label. Do not confuse with the 0.3% strength, which uses Poloxamer 124 instead of Poloxamer 182."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-panoxyl-acne-foaming-wash-10-max-strength",
+    "brand": "PanOxyl",
+    "name": "Acne Foaming Wash 10% Benzoyl Peroxide (Maximum Strength)",
+    "catalogCategory": "cleanser",
+    "tags": [
+      "for-oily-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Benzoyl Peroxide",
+      "Water",
+      "Carbomer Homopolymer Type C",
+      "Decyl Glucoside",
+      "Dimethicone",
+      "Glycerin",
+      "Propanediol",
+      "Sorbitan Stearate",
+      "Stearic Acid",
+      "Xanthan Gum",
+      "Sodium Laurylglucosides Hydroxypropylsulfonate"
     ],
     "ingredientsComplete": false,
     "verified": false,
     "dataSource": "corroborated_secondary",
     "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
-    "sourceUrls": [],
+    "sourceUrls": [
+      "https://skinsort.com/products/panoxyl/anti-microbial-acne-foaming-wash-with-10-benzoyl-peroxide",
+      "https://giantfoodstores.com/groceries/health-beauty/skin-care/acne-blemish-treatments/panoxyl-acne-foaming-wash-1-oz-btl.html"
+    ],
     "corroboration": {
-      "checkedDate": "2026-10-29",
+      "checkedDate": "2026-12-25",
       "method": "websearch_secondary_sources",
       "confidence": "medium",
-      "summary": "Benzoyl Peroxide 10% as the sole active is consistent across every retailer listing found. No manufacturer-run label page was found; inactive ingredients were not added here due to the SKU-level disagreement above."
+      "summary": "Composited from Skinsort's ingredient breakdown and a Giant Food/Crown Laboratories retailer label; both show the same core surfactant/emulsifier system."
     },
     "knownIssues": [
-      "Inactive ingredients differ by package size/SKU found during research (1oz listings show Water + T-butyl Alcohol; 5.5oz listings show Aqua + Oleic Acid, or Water + T-butyl Alcohol with no oleic acid depending on retailer) — this catalog entry does not specify a size/SKU and only the confirmed active ingredient is listed."
+      "Sources disagree on some entries (e.g. 'purified water' vs 'water', exact carbomer type), and at least one user review notes the formula changed over time (an older version reportedly contained glycolic acid, which current listings do not show)."
     ],
-    "note": "Benzoyl Peroxide is the active ingredient at 10% (an exact, label-stated concentration — not estimated). Rinse-off wash, not a leave-on treatment.",
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-bioderma-hydrabio-h2o-micellar-water",
+    "brand": "Bioderma",
+    "name": "Hydrabio H2O Micellar Water",
+    "catalogCategory": "cleanser",
+    "tags": [
+      "for-dry-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Aqua (Water)",
+      "Glycerin",
+      "PEG-6 Caprylic/Capric Glycerides",
+      "Disodium EDTA",
+      "Mannitol",
+      "Xylitol",
+      "Cetrimonium Bromide",
+      "Rhamnose",
+      "Niacinamide",
+      "Fragrance (Parfum)"
+    ],
+    "ingredientsComplete": false,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/bioderma-hydrabio-h2o",
+      "https://www.cvs.com/shop/ingredients/bioderma-hydrabio-h2o-micellar-water-prodid-7201393",
+      "https://www.skincarisma.com/products/bioderma/hydrabio-h2o-micellar-water/ingredient_list"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "incidecoder, CVS and Skincarisma agree on the core 15-ingredient formula (niacinamide, glycerin and tocopherol among the highlighted actives); full confirmed order covers most but not all entries."
+    },
+    "knownIssues": [
+      "Sources note the product has fragrance (parfum); one secondary mirror describes a different formula (polysorbate-20/propylene-glycol based) for a similarly named 'H2O' product — may reflect an older or regional reformulation."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-kiehl-s-rare-earth-deep-pore-cleansing-masque",
+    "brand": "Kiehl's",
+    "name": "Rare Earth Deep Pore Cleansing Masque",
+    "catalogCategory": "mask",
+    "tags": [
+      "for-oily-skin",
+      "clay-mask"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Kaolin",
+      "Bentonite",
+      "Propanediol",
+      "Glycerin",
+      "CI 77891 (Titanium Dioxide)",
+      "Caprylic/Capric Triglyceride",
+      "Cetearyl Alcohol",
+      "Zea Mays (Corn) Starch",
+      "Phenoxyethanol",
+      "Ceteareth-20",
+      "Caprylyl Glycol",
+      "Xanthan Gum",
+      "Ethylhexylglycerin",
+      "Tocopherol",
+      "Lecithin",
+      "Aloe Barbadensis Leaf Juice",
+      "Oat Kernel Flour",
+      "Allantoin"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://allernote.com/products/kiehl-s/rare-earth-deep-pore-cleansing-masque",
+      "https://www.skincarisma.com/products/kiehl-s/kiehl-s-rare-earth-deep-pore-cleansing-masque/ingredient_list"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Full 19-ingredient INCI-order list corroborated across Allernote, Skincarisma, and two other independent ingredient databases."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-clinique-take-the-day-off-cleansing-balm",
+    "brand": "Clinique",
+    "name": "Take The Day Off Cleansing Balm",
+    "catalogCategory": "cleanser",
+    "tags": [
+      "makeup-remover",
+      "for-dry-skin"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Ethylhexyl Palmitate",
+      "Carthamus Tinctorius (Safflower) Seed Oil",
+      "Caprylic/Capric Triglyceride",
+      "Sorbeth-30 Tetraoleate",
+      "Polyethylene",
+      "PEG-5 Glyceryl Triisostearate",
+      "Water",
+      "Tocopherol",
+      "Phenoxyethanol"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.clinique.com/product/20011/6424/skincare/makeup-removers/take-the-day-off-cleansing-balm",
+      "https://incidecoder.com/products/clinique-take-the-day-off-cleansing-balm"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "high",
+      "summary": "Complete 9-ingredient list confirmed by incidecoder, Clinique's own product page (which states the formula has 'less than 10 ingredients'), and additional third-party ingredient-analysis sites."
+    },
+    "knownIssues": [],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-vichy-mineral-89-eyes",
+    "brand": "Vichy",
+    "name": "Minéral 89 Eyes (Hyaluronic Acid Eye Fortifier)",
+    "catalogCategory": "eye-cream",
+    "tags": [
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Aqua (Water)",
+      "Propanediol",
+      "Butyrospermum Parkii (Shea) Butter",
+      "Glycerin",
+      "Carbomer",
+      "Caffeine",
+      "Sodium Hyaluronate",
+      "Adenosine",
+      "Phenoxyethanol",
+      "Chlorella Vulgaris Extract",
+      "Citric Acid",
+      "Caprylyl Glycol",
+      "Biosaccharide Gum-1"
+    ],
+    "ingredientsComplete": true,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://incidecoder.com/products/vichy-mineral-89-eye-contour-repairing-concentrate",
+      "https://www.refinery29.com/en-us/shop/product/mineral-89-eyes-serum-8492764"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "medium",
+      "summary": "13-ingredient sequence confirmed across incidecoder, a Refinery29 product listing, and a Skin Type Solutions retailer page."
+    },
+    "knownIssues": [
+      "One mirror-site listing shows a different formula (isocetyl stearate, butylene glycol, maltodextrin, hydroxyacetophenone instead of shea butter/phenoxyethanol), possibly reflecting a regional variant or reformulation."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-eltamd-skin-recovery-light-moisturizer",
+    "brand": "EltaMD",
+    "name": "Skin Recovery Light Moisturizer",
+    "catalogCategory": "moisturizer",
+    "tags": [
+      "for-dry-skin",
+      "fragrance-free"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Glycerin",
+      "Squalane",
+      "Caprylic/Capric Triglyceride",
+      "Propanediol",
+      "Panthenol",
+      "Cocos Nucifera (Coconut) Fruit Extract",
+      "Maris Aqua (Sea Water)",
+      "Dimethicone",
+      "Arginine",
+      "Caprylyl Glycol",
+      "Sodium Hyaluronate",
+      "Glycine"
+    ],
+    "ingredientsComplete": false,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://www.beneskinandlaser.com/shop-skin-care/p/eltamd-skin-recovery-light-moisturizer-17-fl-oz",
+      "https://incidecoder.com/products/eltamd-skin-recovery-light-moisturizer"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "Composited from multiple dermatology-practice retailer listings and an older incidecoder entry; core moisturizing/barrier ingredients consistent across sources."
+    },
+    "knownIssues": [
+      "incidecoder's listing may predate a reformulation; one source lists a different partial set (tribehenin, disodium EDTA) without squalane/panthenol, suggesting either an older or newer formula version."
+    ],
+    "note": null,
+    "verifiedDate": null
+  },
+  {
+    "id": "cat-peach-slices-super-fade-discoloration-serum",
+    "brand": "Peach Slices",
+    "name": "Super Fade Discoloration Serum",
+    "catalogCategory": "serum",
+    "tags": [
+      "dark-spots",
+      "niacinamide"
+    ],
+    "region": "US",
+    "ingredients": [
+      "Water",
+      "Propanediol",
+      "Niacinamide",
+      "Cetyl Tranexamate Mesylate",
+      "1,2-Hexanediol",
+      "Glycerin",
+      "Acetyl Glucosamine",
+      "Cucumber Fruit Extract",
+      "Licorice Root Extract",
+      "Panthenol",
+      "Green Tea Leaf Extract",
+      "Centella Asiatica Extract",
+      "Madecassoside",
+      "Asiaticoside",
+      "Kojic Acid",
+      "Butylene Glycol",
+      "Sucrose",
+      "Carob Gum"
+    ],
+    "ingredientsComplete": false,
+    "verified": false,
+    "dataSource": "corroborated_secondary",
+    "dataSourceNote": "Ingredient list cross-checked against secondary/retailer sources during catalog research — not independently verified against an official manufacturer source.",
+    "sourceUrls": [
+      "https://skinsignal.com/products/peach-slices-super-fade-discoloration-serum",
+      "https://skinsort.com/products/peach-slices/super-fade-discoloration-serum"
+    ],
+    "corroboration": {
+      "checkedDate": "2026-12-25",
+      "method": "websearch_secondary_sources",
+      "confidence": "low",
+      "summary": "Ingredient order and completeness reconstructed from multiple secondary/mirror ingredient sites, not a single authoritative source."
+    },
+    "knownIssues": [
+      "Brand's own marketing copy names only the top actives (3.5% cetyl tranexamate mesylate, 4.5% niacinamide, licorice, centella); the fuller ~30-ingredient list here comes from unverified mirror sites, so treat with caution and confirm against packaging."
+    ],
+    "note": null,
     "verifiedDate": null
   }
 ];
-

@@ -305,33 +305,30 @@ function renderDetailView() {
       </div>`;
   } else {
     const SKIN_PROFILE_FIELD_LABELS_UI = { skinType: 'skin type', acneTypes: 'acne type', goals: 'skin goals' };
-    const missingProfileHtml = result.missingProfileFields.length
-      ? `<div class="mt-3 p-3 rounded-xl flex items-start gap-2" style="background:#f2e0de;">
-          <span class="text-base">🧬</span>
-          <div class="flex-1">
-            <p class="text-xs font-semibold text-blush-dark">Add your ${result.missingProfileFields.map(f => SKIN_PROFILE_FIELD_LABELS_UI[f]).join(', ')} for a more personalized score</p>
-            <button type="button" onclick="openSkinProfileEditor()" class="text-[11px] font-bold text-sage-dark underline underline-offset-2 mt-1">Complete your skin profile</button>
-          </div>
-        </div>` : '';
-    const positivesHtml = result.positives.length
-      ? `<div class="mt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-sage-dark">Supports your goals/acne type</p>
-          ${result.positives.map(p => `<p class="text-xs text-bark-muted mt-1">• <strong>${escapeHtml(p.ingredient)}</strong> — ${escapeHtml(p.explanation)}${p.affectsScore === false ? ' <em>(already at the maximum credit for this score)</em>' : ''}</p>`).join('')}</div>` : '';
-    const generalPositivesHtml = result.generalPositives.length
-      ? `<div class="mt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-bark-muted">Other generally beneficial ingredients</p>
-          ${result.generalPositives.map(p => `<p class="text-xs text-bark-muted mt-1">• <strong>${escapeHtml(p.ingredient)}</strong> — ${escapeHtml(p.explanation)}${p.affectsScore === false ? ' <em>(already at the maximum credit for this score)</em>' : ''}</p>`).join('')}</div>` : '';
-    const flaggedHtml = result.flagged.length
-      ? `<div class="mt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-blush-dark">Flagged for your sensitivities</p>
-          ${result.flagged.map(f => `<p class="text-xs text-bark-muted mt-1">• <strong>${escapeHtml(f.ingredient)}</strong> — ${escapeHtml(f.reason)}${f.affectsScore === false ? ' <em>(already at the maximum penalty for this score)</em>' : ''}</p>`).join('')}</div>` : '';
-    const tradeoffsHtml = result.tradeoffs.length
-      ? `<div class="mt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-bark-muted">Possible trade-offs</p>
-          ${result.tradeoffs.map(t => `<p class="text-xs text-bark-muted mt-1">• <strong>${escapeHtml(t.ingredient)}</strong> — ${escapeHtml(t.explanation)}${t.affectsScore === false ? ' <em>(already at the maximum penalty for this score)</em>' : ''}</p>`).join('')}</div>` : '';
-    const unknownHtml = result.unknownIngredients.length
-      ? `<div class="mt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-bark-muted">Unknown to this app</p>
-          <p class="text-xs text-bark-muted mt-1">${escapeHtml(result.unknownIngredients.join(', '))} — not in our reference table, not scored either way.</p></div>` : '';
-    const routineOverlapHtml = result.routineOverlap
-      ? `<div class="mt-3 p-2.5 rounded-xl" style="background:#fef3c7;"><p class="text-xs" style="color:#92400e;">⚠ ${escapeHtml(result.routineOverlap.explanation)}</p></div>` : '';
-    const acneAdvisoryHtml = result.acneAdvisory
-      ? `<div class="mt-3 p-2.5 rounded-xl" style="background:#eef2f7;"><p class="text-xs" style="color:#3a4f6b;">ℹ ${escapeHtml(result.acneAdvisory)}</p></div>` : '';
+
+    // One flat, simple bulleted list instead of separate labeled boxes
+    // per category — "good" (✓) and "caution" (⚠/ℹ) items interleaved
+    // in the order they're most likely to matter to the reader.
+    const bullets = [];
+    for (const p of [...result.positives, ...result.generalPositives]) {
+      bullets.push({ icon: '✓', text: `<strong>${escapeHtml(p.ingredient)}</strong> — ${escapeHtml(p.explanation)}` });
+    }
+    for (const f of result.flagged) {
+      bullets.push({ icon: '⚠', text: `<strong>${escapeHtml(f.ingredient)}</strong> — ${escapeHtml(f.reason)}` });
+    }
+    for (const t of result.tradeoffs) {
+      bullets.push({ icon: '⚠', text: `<strong>${escapeHtml(t.ingredient)}</strong> — ${escapeHtml(t.explanation)}` });
+    }
+    if (result.routineOverlap) bullets.push({ icon: '⚠', text: escapeHtml(result.routineOverlap.explanation) });
+    if (result.acneAdvisory) bullets.push({ icon: 'ℹ', text: escapeHtml(result.acneAdvisory) });
+    if (result.missingProfileFields.length) {
+      bullets.push({ icon: 'ℹ', text: `Add your ${result.missingProfileFields.map(f => SKIN_PROFILE_FIELD_LABELS_UI[f]).join(', ')} for a more personalized score` });
+    }
+    if (!bullets.length) bullets.push({ icon: 'ℹ', text: 'No specific concerns or standout ingredients found for your profile.' });
+
+    const bulletsHtml = `<ul class="mt-3 space-y-1.5">${bullets.map(b =>
+      `<li class="text-xs text-bark-muted flex items-start gap-1.5"><span class="flex-shrink-0">${b.icon}</span><span>${b.text}</span></li>`
+    ).join('')}</ul>`;
 
     scoreBlock = `
       <div class="rounded-2xl p-4" style="background:#faf7f4;">
@@ -344,7 +341,7 @@ function renderDetailView() {
         </div>
         <div class="w-full h-2 rounded-full bg-white mt-3 overflow-hidden"><div class="h-full rounded-full" style="width:${result.score}%;background:${scoreBarColor(result.score)};"></div></div>
         <p class="text-[11px] text-bark-muted mt-3 italic">${escapeHtml(result.explanation)}</p>
-        ${missingProfileHtml}${acneAdvisoryHtml}${positivesHtml}${generalPositivesHtml}${flaggedHtml}${tradeoffsHtml}${routineOverlapHtml}${unknownHtml}
+        ${bulletsHtml}
       </div>`;
   }
 
@@ -362,10 +359,7 @@ function renderDetailView() {
       ${dataQualityBadge(product)}
     </div>
     ${product.catalogNote ? `<p class="text-[11px] text-bark-muted mt-1 italic">${escapeHtml(product.catalogNote)}</p>` : ''}
-    ${product.corroboration ? `<p class="text-[10px] mt-1.5 px-2 py-1 rounded-lg inline-block" style="background:#f0e8e6;color:#7a6055;">Cross-checked against secondary sources ${escapeHtml(product.corroboration.checkedDate)} (${escapeHtml(product.corroboration.confidence)} confidence) — still not independently verified against an official source.</p>` : ''}
-    ${(product.sourceUrls || []).length ? `<p class="text-[10px] text-bark-muted mt-1">Sources checked: ${product.sourceUrls.map(u => { try { return escapeHtml(new URL(u).hostname.replace(/^www\./, '')); } catch { return ''; } }).filter(Boolean).join(', ')}</p>` : ''}
     ${!product.ingredients || !product.ingredients.length ? `<p class="text-[11px] mt-1.5 px-2.5 py-1.5 rounded-lg" style="background:#f3f4f6;color:#4b5563;">This product's ingredient list isn't available yet. You can still track it, and enter its ingredients manually any time once you have them, to get a compatibility score.</p>` : ''}
-    ${(product.knownIssues || []).length ? product.knownIssues.map(issue => `<p class="text-[11px] mt-1.5 px-2.5 py-1.5 rounded-lg" style="background:#fef3c7;color:#92400e;">⚠ ${escapeHtml(issue)}</p>`).join('') : ''}
     <div class="mt-3">
       <p class="text-[10px] font-bold uppercase tracking-wide text-bark-muted">Ingredients</p>
       ${ingredientsBlock}

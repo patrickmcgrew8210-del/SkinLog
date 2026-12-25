@@ -12,6 +12,15 @@ const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const VAPID_PUBLIC_KEY = Deno.env.get("VAPID_PUBLIC_KEY")!;
 const VAPID_PRIVATE_KEY = Deno.env.get("VAPID_PRIVATE_KEY")!;
 
+// This function sends a push notification to every subscribed user — the
+// project's public anon key alone isn't enough to gate it, since that key
+// is already embedded in the client JS and known to anyone. The pg_cron
+// job (supabase-reminders-cron.sql) is the only intended caller, so it
+// also sends this header, which only it and this function know. Any
+// request without the matching value is rejected before touching the DB
+// or sending anything.
+const CRON_SECRET = Deno.env.get("CRON_SECRET")!;
+
 webpush.setVapidDetails("mailto:support@skinlog.app", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
 const sb = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
@@ -26,7 +35,11 @@ function dateKeyInTimezone(timezone: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
 }
 
-Deno.serve(async (_req) => {
+Deno.serve(async (req) => {
+  if (req.headers.get("x-cron-secret") !== CRON_SECRET) {
+    return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 });
+  }
+
   const { data: rows, error } = await sb
     .from("skinlog_data")
     .select("user_id, entries, settings")
