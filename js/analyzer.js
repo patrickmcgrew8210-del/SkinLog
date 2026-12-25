@@ -61,19 +61,6 @@ function renderAnalyzerModal() {
 
 /* ── Search / browse view ── */
 
-/** Honest per-row data-status badge: a stub (no ingredient list at
- *  all) is labeled distinctly from a product that HAS an ingredient
- *  list but hasn't been independently verified — conflating the two
- *  would hide exactly the distinction this app is required to make
- *  clear (an unavailable formula is never implied to be an average or
- *  safe one). */
-function catalogRowBadge(p) {
-  if (p.ingredients && p.ingredients.length) {
-    return `<span class="text-[9px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-amber-50 text-amber-800 flex-shrink-0">Unverified</span>`;
-  }
-  return `<span class="text-[9px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-gray-100 text-gray-500 flex-shrink-0">No data yet</span>`;
-}
-
 function renderSearchView() {
   const results = searchCatalog(_analyzerState.searchQuery, _analyzerState.searchCategory, { brand: _analyzerState.searchBrand, tag: _analyzerState.searchTag });
   const chips = ['all', ...CATALOG_CATEGORIES].map(cat => {
@@ -95,7 +82,6 @@ function renderSearchView() {
         <p class="text-sm font-semibold text-bark">${escapeHtml(p.name)}</p>
         <p class="text-[11px] text-bark-muted mt-0.5">${escapeHtml(p.brand)} · ${escapeHtml(CATALOG_CATEGORY_LABELS[p.catalogCategory])}</p>
       </div>
-      ${catalogRowBadge(p)}
     </button>`).join('');
 
   const emptyState = `
@@ -114,7 +100,7 @@ function renderSearchView() {
       <select onchange="setAnalyzerBrand(this.value)" style="flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1.5px solid #f0e8e6;background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;color:#3a2e28;outline:none;">${brandOptions}</select>
       <select onchange="setAnalyzerTag(this.value)" style="flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1.5px solid #f0e8e6;background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;color:#3a2e28;outline:none;">${tagOptions}</select>
     </div>
-    <p class="text-[10px] text-bark-muted mb-3">${results.length} product${results.length === 1 ? '' : 's'} · ${results.filter(p => p.ingredients && p.ingredients.length).length} with ingredient data</p>
+    <p class="text-[10px] text-bark-muted mb-3">${results.length} product${results.length === 1 ? '' : 's'}</p>
     <div class="space-y-2 mb-4">${results.length ? rows : emptyState}</div>
     <button type="button" onclick="openManualEntryView()"
       style="width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px dashed rgba(212,144,138,0.4);background:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:#b5706a;">
@@ -257,15 +243,6 @@ function getOtherActiveIngredientLists(excludeProductId) {
     .map(p => p.ingredients);
 }
 
-function dataQualityBadge(product) {
-  if (product.verified) return `<span class="text-[9px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-sage-light text-sage-dark">Verified</span>`;
-  if (!product.ingredients || !product.ingredients.length) {
-    return `<span class="text-[9px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-gray-100 text-gray-500">Formula unavailable</span>`;
-  }
-  const label = { manual: 'User-entered', user_edited: 'User-edited', scanned: 'Unverified (scanned)', catalog_unverified: 'Unverified (catalog)', corroborated_secondary: 'Unverified (cross-checked)' }[product.dataSource] || 'Unverified';
-  return `<span class="text-[9px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-amber-50 text-amber-800">${escapeHtml(label)}</span>`;
-}
-
 function scoreBarColor(score) {
   if (score >= 70) return '#607a5c';
   if (score >= 40) return '#b5706a';
@@ -351,12 +328,9 @@ function renderDetailView() {
 
   return `
     ${backBtn}
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <p class="text-base font-semibold text-bark">${escapeHtml(product.name)}</p>
-        <p class="text-xs text-bark-muted mt-0.5">${product.brand ? escapeHtml(product.brand) + ' · ' : ''}${escapeHtml(CATALOG_CATEGORY_LABELS[product.catalogCategory] || 'Other')}</p>
-      </div>
-      ${dataQualityBadge(product)}
+    <div>
+      <p class="text-base font-semibold text-bark">${escapeHtml(product.name)}</p>
+      <p class="text-xs text-bark-muted mt-0.5">${product.brand ? escapeHtml(product.brand) + ' · ' : ''}${escapeHtml(CATALOG_CATEGORY_LABELS[product.catalogCategory] || 'Other')}</p>
     </div>
     ${product.catalogNote ? `<p class="text-[11px] text-bark-muted mt-1 italic">${escapeHtml(product.catalogNote)}</p>` : ''}
     ${!product.ingredients || !product.ingredients.length ? `<p class="text-[11px] mt-1.5 px-2.5 py-1.5 rounded-lg" style="background:#f3f4f6;color:#4b5563;">This product's ingredient list isn't available yet. You can still track it, and enter its ingredients manually any time once you have them, to get a compatibility score.</p>` : ''}
