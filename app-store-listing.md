@@ -52,6 +52,10 @@ permanently, right from the app, any time.
 No ads. No tracking. No selling your data. It's your skin and your
 information — SkinFolio just helps you see it clearly.
 
+SkinFolio is a personal tracking journal, not a medical device. It doesn't
+diagnose, treat, or provide medical advice — always consult a dermatologist
+or other qualified healthcare provider about any skin condition.
+
 ## Category
 Primary: Health & Fitness
 Secondary (if the store allows one): Medical
