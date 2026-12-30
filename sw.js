@@ -3,7 +3,7 @@
 // clean install/activate cycle, which is what makes the activate
 // handler's cache-purge actually run. Does not need bumping on every
 // ordinary content deploy now that fetches are network-first (below).
-const CACHE_NAME = 'skinlog-v2';
+const CACHE_NAME = 'skinlog-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,7 +14,45 @@ const APP_SHELL = [
   './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
   './icons/icon.svg',
+  // Every local script index.html loads, listed explicitly rather than
+  // left to the fetch handler's opportunistic caching — a page can't be
+  // controlled by the very service worker it's installing, so without
+  // this, none of these would be cached until a user's SECOND visit.
+  // That gap matters a lot here: an app-store reviewer (or a real user)
+  // who opens the app once and immediately tests offline would get a
+  // shell with no working app behind it.
+  './js/constants.js',
+  './js/utils.js',
+  './js/outbox.js',
+  './js/backend.js',
+  './js/push.js',
+  './js/biometric-lock.js',
+  './js/storage.js',
+  './js/insights.js',
+  './js/onboarding.js',
+  './js/auth.js',
+  './js/products.js',
+  './js/experiments.js',
+  './js/catalog-data.js',
+  './js/catalog.js',
+  './js/ingredient-rules.js',
+  './js/skin-profile.js',
+  './js/scoring.js',
+  './js/analyzer.js',
+  './js/scanner.js',
+  './js/face-map.js',
+  './js/photos.js',
+  './js/log-form.js',
+  './js/history.js',
+  './js/trends.js',
+  './js/dashboard.js',
+  './js/export.js',
+  './js/nav.js',
+  './js/app.js',
 ];
+// Must stay in sync with index.html's <script src="js/..."> tags — a
+// file listed here that doesn't exist (or vice versa) makes cache.addAll()
+// below reject entirely, since it's all-or-nothing by design.
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
